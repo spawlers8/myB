@@ -192,6 +192,26 @@
   .modal h3 { margin:0 0 10px; font-family:var(--font-display); }
   .result { font-size:20px; font-family:var(--font-display); font-weight:700; margin:0 0 8px; }
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:var(--panel); padding:8px 16px; font-size:14px; z-index:20; max-width:90vw; }
+  .card .keyhint { font-size:11px; color:var(--ink-soft); border:1px solid var(--border); padding:0 5px; margin-right:4px; background:var(--paper); }
+  .card .why { font-size:11px; color:var(--seal); margin-top:2px; }
+  .card .tag { font-size:11px; border:1px solid var(--brass); color:var(--brass); padding:0 5px; margin-left:4px; }
+  .card.played { animation: pop .35s; }
+  @keyframes pop { 0% { transform:scale(1); } 40% { transform:scale(1.06); } 100% { transform:scale(1); } }
+  .side { position:relative; }
+  .float { position:absolute; right:14px; top:10px; font-weight:700; font-size:22px; pointer-events:none; animation: rise 1.3s forwards; text-shadow:0 1px 0 var(--paper); }
+  .float.dmg { color:var(--seal); } .float.heal { color:var(--jade); } .float.sh { color:#3b5f8f; }
+  @keyframes rise { 0% { opacity:0; transform:translateY(8px); } 15% { opacity:1; } 100% { opacity:0; transform:translateY(-26px); } }
+  .side.hit { animation: shake .3s; }
+  @keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-4px); } 75% { transform:translateX(4px); } }
+  .recent { background:var(--panel); border:1px solid var(--border); border-left:6px solid var(--brass); padding:8px 12px; margin:12px 0 0; font-size:13px; }
+  .recent div { padding:1px 0; }
+  .l-me { color:#cfe3cf; } .l-ai { color:#f0c9a8; } .l-hd { color:var(--border-soft); font-weight:700; margin-top:6px; border-bottom:1px solid #6b6152 !important; }
+  .recent .l-me { color:var(--jade); } .recent .l-ai { color:var(--seal-dark); }
+  .actions { position:sticky; bottom:0; background:linear-gradient(to top, var(--paper) 78%, rgba(237,230,211,0)); padding:10px 0 12px; margin-top:6px; z-index:5; }
+  .group-h { font-size:13px; color:var(--ink-soft); margin:14px 0 2px; font-weight:700; }
+  .tips { font-size:13px; color:var(--ink-soft); }
+  .tips summary { cursor:pointer; margin:10px 0; color:var(--seal); }
+  .tips td { padding:2px 10px 2px 0; vertical-align:top; }
   @media (min-width: 640px) { .arena { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
@@ -269,9 +289,9 @@ function chips(side) {
   return out.map(([t, bad]) => '<span class="chip' + (bad ? ' bad' : '') + '">' + esc(t) + '</span>').join('');
 }
 
-function sideHtml(side, title, isTurn) {
+function sideHtml(side, title, isTurn, key) {
   const pct = Math.max(0, Math.round(side.hp / side.maxHp * 100));
-  return '<div class="side"><h3><span>' + esc(title) + '</span>' + (isTurn ? '<span class="turn-dot">● 行動中</span>' : '') + '</h3>'
+  return '<div class="side" data-side="' + key + '"><h3><span>' + esc(title) + '</span>' + (isTurn ? '<span class="turn-dot">● 行動中</span>' : '') + '</h3>'
     + '<div class="bar' + (pct <= 30 ? ' low' : '') + '"><i style="width:' + pct + '%"></i></div>'
     + '<div class="nums"><span>❤️ ' + side.hp + ' / ' + side.maxHp + '</span><span>🛡️ ' + side.shield + '</span><span>⚡ ' + side.ap + '</span>'
     + '<span>🃏 手牌 ' + side.handCount + '</span><span>📚 牌庫 ' + side.deckCount + '</span></div>'
@@ -305,14 +325,20 @@ function renderRegister() {
 
 function renderLobby() {
   const p = S.me.player;
-  const deck = p.deck.map((c) => '<div class="deck-item"><div>' + ICON[c.type] + ' <b>' + esc(c.name) + '</b>（⚡' + c.cost + '）' + (c.count > 1 ? ' ×' + c.count : '')
-    + '<small>' + esc(c.effect) + '</small></div><button class="x" data-id="' + esc(c.id) + '" title="丟棄一張">🗑</button></div>').join('');
+  const NAME = { attack: '⚔️ 攻擊', defense: '🛡️ 防禦', heal: '💚 治療', special: '💜 特殊' };
+  const total = {}; p.deck.forEach((c) => { total[c.type] = (total[c.type] || 0) + c.count; });
+  const groups = ['attack', 'defense', 'heal', 'special'].map((ty) => {
+    const items = p.deck.filter((c) => c.type === ty); if (!items.length) return '';
+    return '<div class="group-h">' + NAME[ty] + '（' + total[ty] + ' 張）</div><div class="deck-list">' + items.map((c) =>
+      '<div class="deck-item"><div><b>' + esc(c.name) + '</b>（⚡' + c.cost + '）' + (c.count > 1 ? ' ×' + c.count : '')
+      + '<small>' + esc(c.effect) + '</small></div><button class="x" data-id="' + esc(c.id) + '" title="丟棄一張">🗑</button></div>').join('') + '</div>';
+  }).join('');
   app.innerHTML = '<div class="section-title">' + esc(p.name) + '</div>'
     + '<div class="stats"><span>⚔️ 勝 <b>' + p.wins + '</b></span><span>敗 <b>' + p.losses + '</b></span><span>勝率 <b>' + p.winRate + '%</b></span>'
     + '<span>🔥 連敗 <b>' + p.loseStreak + '</b></span><span>🃏 牌組 <b>' + p.deckCount + ' / ' + p.maxDeck + '</b></span></div>'
     + '<div class="row"><button class="btn btn-primary" id="start">⚔️ 跟電腦對戰</button></div>'
     + '<div class="meta" style="margin:10px 0 0">規則：雙方 50 HP、每回合 4 行動點，你先手；最多 15 回合，到時 HP 高的人贏。贏了可從 3 張牌選 1 張加入牌組；連敗 5 場也有安慰獎。</div>'
-    + '<div class="section-title" style="margin-top:24px">我的牌組</div><div class="deck-list">' + deck + '</div>';
+    + '<div class="section-title" style="margin-top:24px">我的牌組</div>' + groups;
   document.getElementById('start').onclick = startBattle;
   app.querySelectorAll('.x').forEach((b) => (b.onclick = async () => {
     const c = p.deck.find((x) => x.id === b.dataset.id);
@@ -323,27 +349,69 @@ function renderLobby() {
   }));
 }
 
+const TYPE_ORDER = { attack: 0, defense: 1, heal: 2, special: 3 };
+const REASON = { NO_AP: '行動點不足', ONCE_USED: '本場已用過' };
+const KEYS = '1234567890';
+let prevView = null, revealing = false, playedIdx = null;
+
+function logClass(l) {
+  if (l.startsWith('🎴 第')) return 'l-hd';
+  if (l.startsWith('🤖')) return 'l-ai';
+  if (l.includes('你使用了') || l.startsWith('🏳️')) return 'l-me';
+  return '';
+}
+const logHtml = (arr) => arr.map((l) => '<div class="' + logClass(l) + '">' + esc(l) + '</div>').join('');
+
 function renderBattle() {
-  const b = S.battle, ended = b.phase === 'ended', myTurn = b.turn === 'player' && !ended;
-  const hand = b.me.hand.map((c) => '<button class="card ' + c.type + '" data-i="' + c.idx + '"' + (c.playable && myTurn && !S.busy ? '' : ' disabled') + '>'
-    + '<div class="nm"><span>' + ICON[c.type] + ' ' + esc(c.name) + '</span><span>⚡' + c.cost + '</span></div><div class="fx">' + esc(c.effect) + '</div></button>').join('');
-  app.innerHTML = '<div class="meta">第 <b>' + b.round + '</b> / ' + b.maxRound + ' 回合</div>'
-    + '<div class="arena">' + sideHtml(b.me, '你（' + (S.me.player ? S.me.player.name : '') + '）', myTurn) + sideHtml(b.ai, '🤖 電腦', b.turn === 'ai' && !ended) + '</div>'
-    + '<div class="section-title" style="margin-top:18px">手牌 <span class="meta">（行動點 ' + b.me.ap + '）</span></div>'
+  const b = S.battle, ended = b.phase === 'ended', myTurn = b.turn === 'player' && !ended, locked = S.busy || revealing;
+  const sorted = [...b.me.hand].sort((x, y) => TYPE_ORDER[x.type] - TYPE_ORDER[y.type] || x.cost - y.cost || x.name.localeCompare(y.name, 'zh-Hant'));
+  S.order = sorted.map((c) => c.idx);
+  const hand = sorted.map((c, n) => {
+    const on = c.playable && myTurn && !locked;
+    return '<button class="card ' + c.type + (playedIdx === c.idx ? ' played' : '') + '" data-i="' + c.idx + '"' + (on ? '' : ' disabled') + '>'
+      + '<div class="nm"><span>' + (n < 10 ? '<span class="keyhint">' + KEYS[n] + '</span>' : '') + ICON[c.type] + ' ' + esc(c.name) + (c.once ? '<span class="tag">每場1次</span>' : '') + '</span><span>⚡' + c.cost + '</span></div>'
+      + '<div class="fx">' + esc(c.effect) + '</div>' + (!c.playable && c.reason ? '<div class="why">' + REASON[c.reason] + '</div>' : '') + '</button>';
+  }).join('');
+  const recent = S.log.slice(-6).filter((l) => !l.startsWith('🎴 第') || true).slice(-5);
+  const canPlayAny = b.me.hand.some((c) => c.playable);
+  app.innerHTML = '<div class="meta">第 <b>' + b.round + '</b> / ' + b.maxRound + ' 回合　<span class="tips" style="display:inline">快捷鍵：數字鍵出牌、E 結束回合</span></div>'
+    + '<div class="arena">' + sideHtml(b.me, '你（' + (S.me.player ? S.me.player.name : '') + '）', myTurn, 'me') + sideHtml(b.ai, '🤖 電腦', b.turn === 'ai' && !ended, 'ai') + '</div>'
+    + '<div class="recent" id="recent">' + (recent.length ? logHtml(recent) : '') + '</div>'
+    + '<div class="section-title" style="margin-top:16px">手牌 <span class="meta">（行動點 ' + b.me.ap + '）</span></div>'
     + '<div class="hand">' + (hand || '<div class="meta">（沒有手牌）</div>') + '</div>'
-    + '<div class="row"><button class="btn btn-primary" id="end"' + (myTurn && !S.busy ? '' : ' disabled') + '>⏭️ 結束回合</button>'
-    + '<button class="btn" id="sur"' + (ended ? ' disabled' : '') + '>🏳️ 投降</button></div>'
-    + '<div class="section-title" style="margin-top:18px">戰鬥紀錄</div><div class="log" id="log">' + S.log.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
-  app.querySelectorAll('.card').forEach((el) => (el.onclick = () => act('/battle/play', { index: Number(el.dataset.i) })));
+    + '<div class="actions"><div class="row"><button class="btn btn-primary" id="end"' + (myTurn && !locked ? '' : ' disabled') + '>⏭️ 結束回合' + (myTurn && canPlayAny && b.me.ap > 0 ? '（還有可出的牌）' : '') + '</button>'
+    + '<button class="btn" id="sur"' + (ended ? ' disabled' : '') + '>🏳️ 投降</button></div></div>'
+    + '<details class="tips"><summary>完整戰鬥紀錄</summary><div class="log" id="log">' + logHtml(S.log) + '</div></details>'
+    + '<details class="tips"><summary>規則說明</summary><table>'
+    + '<tr><td>⚔️ 攻擊</td><td>先扣對手護盾，再扣 HP</td></tr><tr><td>🛡️ 防禦</td><td>護盾會在「你自己的下個回合開始時」清空，所以能擋住對手的整個回合</td></tr>'
+    + '<tr><td>💚 治療</td><td>回血、解毒、解麻</td></tr><tr><td>💜 特殊</td><td>抽牌、中毒、麻痺、增益等</td></tr>'
+    + '<tr><td>🟣 中毒</td><td>每回合開始扣血</td></tr><tr><td>⚡ 麻痺</td><td>下個回合行動點只有 2</td></tr>'
+    + '<tr><td>每場1次</td><td>同名的牌共用這一次</td></tr><tr><td>抽牌</td><td>第一回合抽 5、之後每回合抽 3，手牌上限 ' + b.maxHand + '</td></tr></table></details>';
+  app.querySelectorAll('.card').forEach((el) => (el.onclick = () => { playedIdx = Number(el.dataset.i); act('/battle/play', { index: playedIdx }); }));
   document.getElementById('end').onclick = () => act('/battle/end-turn');
   document.getElementById('sur').onclick = () => { if (confirm('確定投降？這場會算你輸。')) act('/battle/surrender'); };
-  const lg = document.getElementById('log'); lg.scrollTop = lg.scrollHeight;
-  if (ended) showEnd();
+  const lg = document.getElementById('log'); if (lg) lg.scrollTop = lg.scrollHeight;
+  if (ended && !revealing) showEnd();
+}
+
+// 血量／護盾變化：在對應那一側浮出數字、被打到時抖一下
+function floatDiffs(prev, cur) {
+  if (!prev) return;
+  for (const side of ['me', 'ai']) {
+    const el = app.querySelector('.side[data-side="' + side + '"]'); if (!el) continue;
+    const items = [];
+    const dh = cur[side].hp - prev[side].hp, ds = cur[side].shield - prev[side].shield;
+    if (dh < 0) items.push(['dmg', dh]); else if (dh > 0) items.push(['heal', '+' + dh]);
+    if (ds > 0) items.push(['sh', '🛡️+' + ds]); else if (ds < 0 && dh >= 0) items.push(['sh', '🛡️' + ds]);
+    items.forEach(([k, v], n) => { const f = document.createElement('span'); f.className = 'float ' + k; f.textContent = v; f.style.top = (10 + n * 26) + 'px'; el.appendChild(f); setTimeout(() => f.remove(), 1400); });
+    if (dh < 0) { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 350); }
+  }
 }
 
 function showEnd() {
   const b = S.battle, w = b.result.winner;
   const title = w === 'player' ? '🏆 你贏了！' : w === 'ai' ? '💀 你輸了' : '🏃 平局';
+  const old = document.getElementById('ov'); if (old) old.remove();
   const ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'ov';
   let html = '<div class="modal"><p class="result">' + title + '</p>';
   if (S.reward) {
@@ -380,12 +448,24 @@ async function startBattle() {
 }
 
 async function act(path, body) {
-  if (S.busy) return; S.busy = true; render();
+  if (S.busy || revealing) return; S.busy = true; render();
   const r = await api(path, { method: 'POST', body });
   S.busy = false;
-  if (!r.ok) { fail(r); if (['NO_BATTLE', 'NOT_PLAYING'].includes(r.data.error)) await refresh(); else render(); return; }
-  S.battle = r.data.battle; S.log = S.log.concat(r.data.log); S.reward = r.data.reward;
-  render();
+  if (!r.ok) { playedIdx = null; fail(r); if (['NO_BATTLE', 'NOT_PLAYING'].includes(r.data.error)) await refresh(); else render(); return; }
+  const prev = S.battle, newLines = r.data.log || [];
+  S.battle = r.data.battle; S.reward = r.data.reward;
+  // 新紀錄一行一行出現（電腦的回合才看得懂它做了什麼），最多約 3 秒
+  const gap = Math.min(380, Math.max(120, 3000 / Math.max(1, newLines.length)));
+  revealing = newLines.length > 1;
+  const base = S.log; S.log = base.slice();
+  render(); floatDiffs(prev, S.battle);
+  for (const line of newLines) {
+    S.log.push(line);
+    const rc = document.getElementById('recent'); const lg = document.getElementById('log');
+    if (rc) rc.innerHTML = logHtml(S.log.slice(-5)); if (lg) { lg.innerHTML = logHtml(S.log); lg.scrollTop = lg.scrollHeight; }
+    if (newLines.length > 1) await new Promise((res) => setTimeout(res, gap));
+  }
+  revealing = false; playedIdx = null; render();
 }
 
 async function refresh() {
@@ -396,6 +476,14 @@ async function refresh() {
   if (S.battle && !S.log.length) S.log = ['（已接續上次的對戰）'];
   render();
 }
+document.addEventListener('keydown', (e) => {
+  if (!S.battle || S.battle.phase !== 'playing' || S.busy || revealing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^(INPUT|TEXTAREA)$/.test((e.target.tagName || ''))) return;
+  if (document.getElementById('ov')) return;
+  if (e.key === 'e' || e.key === 'E') { const b = document.getElementById('end'); if (b && !b.disabled) b.click(); return; }
+  const n = KEYS.indexOf(e.key);
+  if (n >= 0 && S.order && S.order[n] !== undefined) { const el = app.querySelector('.card[data-i="' + S.order[n] + '"]'); if (el && !el.disabled) el.click(); }
+});
 document.querySelectorAll('.overlay').forEach((o) => o.remove());
 refresh();
 </script>
