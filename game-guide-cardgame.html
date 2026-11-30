@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卡牌對戰</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--seal);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .notice {
+    background: var(--panel);
+    border-left: 4px solid var(--seal);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--jade);
+    color: var(--panel);
+  }
+  .tag.legend { background: #6b5fa8; }
+  .tag.new { background: var(--seal); }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+  .kv:last-child { border-bottom:none; }
+  .kv .k { color:var(--ink-soft); white-space:nowrap; }
+  .kv .v { text-align:right; }
+  .tag.shop { background: var(--brass); }
+  .event-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-weight: 700; }
+  .event-date { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .timeline-img {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    display: block;
+  }
+  .source-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  input[type=text]{border:1.5px solid var(--ink);padding:9px;font-family:var(--font-body);font-size:14px;background:var(--panel);width:100%;color:var(--ink)}
+  .btn{font-family:var(--font-body);font-size:13px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+  .btn-primary{background:var(--seal);color:var(--panel);border-color:var(--seal)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .btn-row>input{flex:1;min-width:130px}
+  .msg{display:none;margin-top:10px;padding:10px 12px;font-size:13px;background:var(--paper-deep);border-left:4px solid var(--jade)}
+  .msg.show{display:block}.msg.error{border-left-color:var(--seal)}
+  .watch{padding:12px 0;border-bottom:1px solid var(--border-soft)}
+  .watch:last-child{border-bottom:none}
+  .watch a.name{font-weight:700;color:var(--ink);text-decoration:none}
+  .meta{color:var(--ink-soft);font-size:12.5px;margin-top:2px}
+  .ok{color:var(--jade);font-weight:700}
+  .err{color:var(--seal)}
+  label.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px}
+
+  .btn { font-family: inherit; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .stats { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:14px; color:var(--ink-soft); margin:6px 0 14px; }
+  .stats b { color: var(--ink); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .arena { display:grid; gap:12px; grid-template-columns:1fr; }
+  .side { background:var(--panel); border:1px solid var(--border); padding:12px 14px; }
+  .side h3 { margin:0 0 6px; font-size:16px; font-family:var(--font-display); display:flex; justify-content:space-between; gap:8px; }
+  .turn-dot { color: var(--seal); font-size:13px; font-weight:700; }
+  .bar { height:12px; background:var(--paper-deep); border:1px solid var(--border); position:relative; }
+  .bar > i { display:block; height:100%; background:var(--jade); transition:width .3s; }
+  .bar.low > i { background: var(--seal); }
+  .nums { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; margin-top:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; min-height:4px; }
+  .chip { font-size:12px; padding:1px 8px; border:1px solid var(--border); background:var(--paper); }
+  .chip.bad { color: var(--seal); border-color: var(--seal); }
+  .hand { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin:12px 0; }
+  .card { text-align:left; font-family:inherit; cursor:pointer; background:var(--panel); border:2px solid var(--border); padding:8px 10px; color:var(--ink); line-height:1.5; }
+  .card:hover:not([disabled]) { border-color: var(--ink); }
+  .card[disabled] { opacity:.45; cursor:not-allowed; }
+  .card .nm { font-weight:700; font-size:14px; display:flex; justify-content:space-between; gap:6px; }
+  .card .fx { font-size:12px; color:var(--ink-soft); }
+  .card.attack { border-left:6px solid var(--seal); }
+  .card.defense { border-left:6px solid #3b5f8f; }
+  .card.heal { border-left:6px solid var(--jade); }
+  .card.special { border-left:6px solid #7a4f8f; }
+  .log { background:var(--ink); color:var(--panel); padding:10px 12px; font-size:13px; max-height:220px; overflow:auto; }
+  .log div { padding:2px 0; border-bottom:1px dashed #4a4238; }
+  .log div:last-child { border-bottom:0; }
+  .deck-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px; margin-top:8px; }
+  .deck-item { background:var(--panel); border:1px solid var(--border-soft); padding:6px 10px; font-size:13px; display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+  .deck-item small { color:var(--ink-soft); display:block; }
+  .x { font-family:inherit; background:none; border:1px solid var(--border); cursor:pointer; color:var(--seal); padding:0 7px; }
+  .overlay { position:fixed; inset:0; background:rgba(42,36,32,.72); display:flex; align-items:center; justify-content:center; padding:16px; z-index:10; }
+  .modal { background:var(--paper); border:2px solid var(--ink); max-width:560px; width:100%; max-height:90vh; overflow:auto; padding:18px; }
+  .modal h3 { margin:0 0 10px; font-family:var(--font-display); }
+  .result { font-size:20px; font-family:var(--font-display); font-weight:700; margin:0 0 8px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:var(--panel); padding:8px 16px; font-size:14px; z-index:20; max-width:90vw; }
+  @media (min-width: 640px) { .arena { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🃏 卡牌對戰</h1>
+    <p>跟電腦對戰・牌組與戰績存在遊戲後端</p>
+  </div>
+  <div class="container">
+    <a class="back-link" href="./game-guide-index.html">← 返回遊戲攻略選單</a>
+    <div id="app"><div class="notice">載入中…</div></div>
+  </div>
+  <div id="toast" class="toast" style="display:none"></div>
+<script>
+const API_BASE = 'https://site--wuxia--99glkqm9n4bx.code.run';
+
+// 登入後 Discord 會帶 ?token=... 回到這頁：存起來並清掉網址上的 token
+try {
+  const u = new URL(location.href), tk = u.searchParams.get('token');
+  if (tk) { localStorage.setItem('wwm_token', tk); u.searchParams.delete('token'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+} catch {}
+
+async function api(path, opts = {}) {
+  try {
+    let token = null;
+    try { token = localStorage.getItem('wwm_token'); } catch {}
+    const headers = {};
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const res = await fetch(API_BASE + '/api/card-game' + path, {
+      credentials: 'include', headers, method: opts.method || 'GET',
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    let data = {};
+    try { data = await res.json(); } catch {}
+    return { ok: res.ok, status: res.status, data };
+  } catch { return { ok: false, status: 0, data: { error: 'NETWORK_ERROR' } }; }
+}
+
+const ERR = {
+  NOT_REGISTERED: '還沒註冊', ALREADY_REGISTERED: '已經註冊過了', BATTLE_EXISTS: '已有進行中的對戰',
+  REWARD_PENDING: '還有獎勵沒領', NO_BATTLE: '沒有進行中的對戰', NOT_PLAYING: '對戰已結束',
+  NOT_YOUR_TURN: '還沒輪到你', NO_AP: '行動點不足', ONCE_USED: '這張牌每場限用 1 次，已經用過了',
+  BAD_CARD: '這張牌不能出', BUSY: '操作太快了，請再試一次', NEED_DISCARD: '牌組已滿，請先選一張要丟棄的牌',
+  IN_BATTLE: '對戰中不能丟牌', NOT_IN_DECK: '牌組裡沒有這張牌', NO_REWARD: '沒有可領的獎勵',
+  BAD_CHOICE: '選項不正確', EMPTY_DECK: '牌組是空的', NETWORK_ERROR: '連不上伺服器', SERVER_ERROR: '伺服器發生錯誤',
+};
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const app = document.getElementById('app');
+const ICON = { attack: '⚔️', defense: '🛡️', heal: '💚', special: '💜' };
+let S = { me: null, battle: null, reward: null, log: [], busy: false, discardFor: null };
+
+function toast(t) {
+  const el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => (el.style.display = 'none'), 2600);
+}
+const fail = (r) => toast(ERR[r.data.error] || '操作失敗');
+
+function chips(side) {
+  const b = side.buffs || {}, d = side.debuffs || {}, out = [];
+  if (d.poison) out.push(['🟣 中毒 ' + d.poison.turns + ' 回合（每回合 ' + d.poison.dmg + '）', 1]);
+  if (d.paralyze) out.push(['⚡ 麻痺', 1]);
+  if (d.atkReduce) out.push(['😢 攻擊力 -' + d.atkReduce.pct + '%', 1]);
+  if (d.weakenDef) out.push(['🔻 護盾弱化 ' + d.weakenDef.pct + '%', 1]);
+  if (b.atkBoost) out.push(['🔥 攻 +' + b.atkBoost.pct + '%（' + b.atkBoost.turns + '）']);
+  if (b.defBoost) out.push(['🛡️ 防 +' + b.defBoost.pct + '%（' + b.defBoost.turns + '）']);
+  if (b.dodge) out.push(['✨ 閃避']);
+  if (b.endure) out.push(['💪 忍耐']);
+  if (b.counter) out.push(['🔄 反擊 ' + b.counter.dmg]);
+  if (b.smoke) out.push(['💨 煙幕 ' + b.smoke.pct + '%']);
+  if (b.doubleAtk) out.push(['⚔️ 攻擊翻倍']);
+  if (b.defDouble) out.push(['🛡️ 防禦翻倍']);
+  if (b.reducePct) out.push(['🛡️ 減傷 ' + b.reducePct.pct + '%']);
+  if (b.paralyzeImmune) out.push(['🛡️ 免疫麻痺']);
+  return out.map(([t, bad]) => '<span class="chip' + (bad ? ' bad' : '') + '">' + esc(t) + '</span>').join('');
+}
+
+function sideHtml(side, title, isTurn) {
+  const pct = Math.max(0, Math.round(side.hp / side.maxHp * 100));
+  return '<div class="side"><h3><span>' + esc(title) + '</span>' + (isTurn ? '<span class="turn-dot">● 行動中</span>' : '') + '</h3>'
+    + '<div class="bar' + (pct <= 30 ? ' low' : '') + '"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="nums"><span>❤️ ' + side.hp + ' / ' + side.maxHp + '</span><span>🛡️ ' + side.shield + '</span><span>⚡ ' + side.ap + '</span>'
+    + '<span>🃏 手牌 ' + side.handCount + '</span><span>📚 牌庫 ' + side.deckCount + '</span></div>'
+    + '<div class="chips">' + chips(side) + '</div></div>';
+}
+
+function render() {
+  if (!S.me) return;
+  if (!S.me.registered) return renderRegister();
+  if (S.battle) return renderBattle();
+  renderLobby();
+}
+
+function renderGate() {
+  app.innerHTML = '<div class="notice">需要先登入才能玩（用你玩武俠小遊戲的 Discord 帳號）。<br><button class="btn btn-primary" id="login" style="margin-top:10px">用 Discord 登入</button>'
+    + '<div class="meta" style="margin-top:8px">登入後會回到這一頁。登入有效期約 7 天。</div></div>';
+  document.getElementById('login').onclick = () => { location.href = API_BASE + '/api/auth/login?return=/game-guide-cardgame.html'; };
+}
+
+function renderRegister() {
+  app.innerHTML = '<div class="section-title">註冊</div><div class="notice">第一次玩？取個名字，會送你 15 張基礎卡牌。<br>'
+    + '<div class="row" style="margin-top:10px"><input type="text" id="nm" maxlength="20" placeholder="你的名字" style="flex:1;min-width:160px;padding:8px;border:2px solid var(--ink);font-family:inherit">'
+    + '<button class="btn btn-primary" id="reg">註冊</button></div>'
+    + '<div class="meta" style="margin-top:8px">如果你在 Discord 的卡牌遊戲已經註冊過，而且兩邊用的是同一個資料庫，戰績和牌組會直接帶過來。</div></div>';
+  document.getElementById('reg').onclick = async () => {
+    const r = await api('/register', { method: 'POST', body: { name: document.getElementById('nm').value.trim() } });
+    if (!r.ok) return fail(r);
+    await refresh();
+  };
+}
+
+function renderLobby() {
+  const p = S.me.player;
+  const deck = p.deck.map((c) => '<div class="deck-item"><div>' + ICON[c.type] + ' <b>' + esc(c.name) + '</b>（⚡' + c.cost + '）' + (c.count > 1 ? ' ×' + c.count : '')
+    + '<small>' + esc(c.effect) + '</small></div><button class="x" data-id="' + esc(c.id) + '" title="丟棄一張">🗑</button></div>').join('');
+  app.innerHTML = '<div class="section-title">' + esc(p.name) + '</div>'
+    + '<div class="stats"><span>⚔️ 勝 <b>' + p.wins + '</b></span><span>敗 <b>' + p.losses + '</b></span><span>勝率 <b>' + p.winRate + '%</b></span>'
+    + '<span>🔥 連敗 <b>' + p.loseStreak + '</b></span><span>🃏 牌組 <b>' + p.deckCount + ' / ' + p.maxDeck + '</b></span></div>'
+    + '<div class="row"><button class="btn btn-primary" id="start">⚔️ 跟電腦對戰</button></div>'
+    + '<div class="meta" style="margin:10px 0 0">規則：雙方 50 HP、每回合 4 行動點，你先手；最多 15 回合，到時 HP 高的人贏。贏了可從 3 張牌選 1 張加入牌組；連敗 5 場也有安慰獎。</div>'
+    + '<div class="section-title" style="margin-top:24px">我的牌組</div><div class="deck-list">' + deck + '</div>';
+  document.getElementById('start').onclick = startBattle;
+  app.querySelectorAll('.x').forEach((b) => (b.onclick = async () => {
+    const c = p.deck.find((x) => x.id === b.dataset.id);
+    if (!confirm('確定丟棄一張「' + c.name + '」？')) return;
+    const r = await api('/discard', { method: 'POST', body: { cardId: b.dataset.id } });
+    if (!r.ok) return fail(r);
+    S.me.player = r.data.player; render();
+  }));
+}
+
+function renderBattle() {
+  const b = S.battle, ended = b.phase === 'ended', myTurn = b.turn === 'player' && !ended;
+  const hand = b.me.hand.map((c) => '<button class="card ' + c.type + '" data-i="' + c.idx + '"' + (c.playable && myTurn && !S.busy ? '' : ' disabled') + '>'
+    + '<div class="nm"><span>' + ICON[c.type] + ' ' + esc(c.name) + '</span><span>⚡' + c.cost + '</span></div><div class="fx">' + esc(c.effect) + '</div></button>').join('');
+  app.innerHTML = '<div class="meta">第 <b>' + b.round + '</b> / ' + b.maxRound + ' 回合</div>'
+    + '<div class="arena">' + sideHtml(b.me, '你（' + (S.me.player ? S.me.player.name : '') + '）', myTurn) + sideHtml(b.ai, '🤖 電腦', b.turn === 'ai' && !ended) + '</div>'
+    + '<div class="section-title" style="margin-top:18px">手牌 <span class="meta">（行動點 ' + b.me.ap + '）</span></div>'
+    + '<div class="hand">' + (hand || '<div class="meta">（沒有手牌）</div>') + '</div>'
+    + '<div class="row"><button class="btn btn-primary" id="end"' + (myTurn && !S.busy ? '' : ' disabled') + '>⏭️ 結束回合</button>'
+    + '<button class="btn" id="sur"' + (ended ? ' disabled' : '') + '>🏳️ 投降</button></div>'
+    + '<div class="section-title" style="margin-top:18px">戰鬥紀錄</div><div class="log" id="log">' + S.log.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
+  app.querySelectorAll('.card').forEach((el) => (el.onclick = () => act('/battle/play', { index: Number(el.dataset.i) })));
+  document.getElementById('end').onclick = () => act('/battle/end-turn');
+  document.getElementById('sur').onclick = () => { if (confirm('確定投降？這場會算你輸。')) act('/battle/surrender'); };
+  const lg = document.getElementById('log'); lg.scrollTop = lg.scrollHeight;
+  if (ended) showEnd();
+}
+
+function showEnd() {
+  const b = S.battle, w = b.result.winner;
+  const title = w === 'player' ? '🏆 你贏了！' : w === 'ai' ? '💀 你輸了' : '🏃 平局';
+  const ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'ov';
+  let html = '<div class="modal"><p class="result">' + title + '</p>';
+  if (S.reward) {
+    html += '<h3>' + esc(S.reward.title) + '</h3>'
+      + S.reward.options.map((c) => '<button class="card ' + c.type + '" style="width:100%;margin-bottom:8px" data-c="' + esc(c.id) + '"><div class="nm"><span>' + ICON[c.type] + ' ' + esc(c.name) + '</span><span>⚡' + c.cost + '</span></div><div class="fx">' + esc(c.effect) + '</div></button>').join('')
+      + '<button class="btn" id="skip">❌ 都不要</button>';
+  } else html += '<button class="btn btn-primary" id="back">回到牌組</button>';
+  ov.innerHTML = html + '</div>'; document.body.appendChild(ov);
+  const close = () => { ov.remove(); };
+  if (S.reward) {
+    ov.querySelectorAll('[data-c]').forEach((el) => (el.onclick = () => claim(el.dataset.c, ov)));
+    ov.querySelector('#skip').onclick = () => claim('skip', ov);
+  } else ov.querySelector('#back').onclick = async () => { close(); S.battle = null; S.log = []; await refresh(); };
+}
+
+async function claim(choice, ov, discardId) {
+  const r = await api('/reward', { method: 'POST', body: { choice, discardId } });
+  if (!r.ok && r.data.error === 'NEED_DISCARD') return pickDiscard(choice, ov);
+  if (!r.ok) return fail(r);
+  ov.remove(); toast(r.data.message); S.battle = null; S.reward = null; S.log = []; await refresh();
+}
+
+async function pickDiscard(choice, ov) {
+  const me = await api('/me'); const deck = me.data.player.deck;
+  ov.querySelector('.modal').innerHTML = '<h3>🗑️ 牌組已滿，請選一張要丟棄的牌</h3><div class="deck-list">' + deck.map((c) =>
+    '<div class="deck-item"><div>' + ICON[c.type] + ' <b>' + esc(c.name) + '</b>' + (c.count > 1 ? ' ×' + c.count : '') + '</div><button class="x" data-id="' + esc(c.id) + '">丟棄</button></div>').join('') + '</div>';
+  ov.querySelectorAll('.x').forEach((b) => (b.onclick = () => claim(choice, ov, b.dataset.id)));
+}
+
+async function startBattle() {
+  const r = await api('/battle', { method: 'POST' });
+  if (!r.ok) { fail(r); if (['BATTLE_EXISTS', 'REWARD_PENDING'].includes(r.data.error)) await refresh(); return; }
+  S.battle = r.data.battle; S.log = r.data.log; S.reward = r.data.reward; render();
+}
+
+async function act(path, body) {
+  if (S.busy) return; S.busy = true; render();
+  const r = await api(path, { method: 'POST', body });
+  S.busy = false;
+  if (!r.ok) { fail(r); if (['NO_BATTLE', 'NOT_PLAYING'].includes(r.data.error)) await refresh(); else render(); return; }
+  S.battle = r.data.battle; S.log = S.log.concat(r.data.log); S.reward = r.data.reward;
+  render();
+}
+
+async function refresh() {
+  const r = await api('/me');
+  if (r.status === 401) return renderGate();
+  if (!r.ok) { app.innerHTML = '<div class="notice">讀取失敗，請稍後再試。</div>'; return; }
+  S.me = r.data; S.battle = r.data.battle || null; S.reward = r.data.reward || null;
+  if (S.battle && !S.log.length) S.log = ['（已接續上次的對戰）'];
+  render();
+}
+document.querySelectorAll('.overlay').forEach((o) => o.remove());
+refresh();
+</script>
+</body>
+</html>
