@@ -315,7 +315,7 @@ function renderRegister() {
   app.innerHTML = '<div class="section-title">註冊</div><div class="notice">第一次玩？取個名字，會送你 15 張基礎卡牌。<br>'
     + '<div class="row" style="margin-top:10px"><input type="text" id="nm" maxlength="20" placeholder="你的名字" style="flex:1;min-width:160px;padding:8px;border:2px solid var(--ink);font-family:inherit">'
     + '<button class="btn btn-primary" id="reg">註冊</button></div>'
-    + '<div class="meta" style="margin-top:8px">如果你在 Discord 的卡牌遊戲已經註冊過，而且兩邊用的是同一個資料庫，戰績和牌組會直接帶過來。</div></div>';
+    + '<div class="meta" style="margin-top:8px">網頁版的戰績和牌組是獨立的一份，跟 Discord 的卡牌遊戲不會互通。</div></div>';
   document.getElementById('reg').onclick = async () => {
     const r = await api('/register', { method: 'POST', body: { name: document.getElementById('nm').value.trim() } });
     if (!r.ok) return fail(r);
