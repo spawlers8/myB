@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多人遊戲房間</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--seal);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .notice {
+    background: var(--panel);
+    border-left: 4px solid var(--seal);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--jade);
+    color: var(--panel);
+  }
+  .tag.legend { background: #6b5fa8; }
+  .tag.new { background: var(--seal); }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+  .kv:last-child { border-bottom:none; }
+  .kv .k { color:var(--ink-soft); white-space:nowrap; }
+  .kv .v { text-align:right; }
+  .tag.shop { background: var(--brass); }
+  .event-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-weight: 700; }
+  .event-date { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .timeline-img {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    display: block;
+  }
+  .source-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  input[type=text]{border:1.5px solid var(--ink);padding:9px;font-family:var(--font-body);font-size:14px;background:var(--panel);width:100%;color:var(--ink)}
+  .btn{font-family:var(--font-body);font-size:13px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+  .btn-primary{background:var(--seal);color:var(--panel);border-color:var(--seal)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .btn-row>input{flex:1;min-width:130px}
+  .msg{display:none;margin-top:10px;padding:10px 12px;font-size:13px;background:var(--paper-deep);border-left:4px solid var(--jade)}
+  .msg.show{display:block}.msg.error{border-left-color:var(--seal)}
+  .watch{padding:12px 0;border-bottom:1px solid var(--border-soft)}
+  .watch:last-child{border-bottom:none}
+  .watch a.name{font-weight:700;color:var(--ink);text-decoration:none}
+  .meta{color:var(--ink-soft);font-size:12.5px;margin-top:2px}
+  .ok{color:var(--jade);font-weight:700}
+  .err{color:var(--seal)}
+  label.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px}
+
+  .btn { font-family: inherit; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .gcards { display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
+  .gcard { background:var(--panel); border:1px solid var(--border); padding:12px 14px; }
+  .gcard h3 { margin:0 0 4px; font-family:var(--font-display); font-size:17px; }
+  .gcard p { margin:0 0 10px; font-size:13px; color:var(--ink-soft); }
+  .code-box { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:6px 0 12px; }
+  .code { font-family:var(--font-display); font-size:34px; letter-spacing:6px; font-weight:700; border:2px dashed var(--ink); padding:2px 14px; background:var(--panel); }
+  input.txt { padding:8px 10px; border:2px solid var(--ink); font-family:inherit; font-size:16px; background:var(--panel); }
+  .plist { list-style:none; padding:0; margin:8px 0 14px; }
+  .plist li { background:var(--panel); border:1px solid var(--border); padding:8px 12px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#b9b19e; margin-right:8px; }
+  .dot.on { background:var(--jade); }
+  .conn { background:var(--seal); color:#fff; padding:6px 12px; font-size:13px; margin-bottom:10px; }
+  .sides { display:grid; gap:8px; grid-template-columns:1fr 1fr; margin-bottom:10px; }
+  .side { background:var(--panel); border:2px solid var(--border); padding:8px 12px; font-size:14px; }
+  .side.turn { border-color:var(--ink); box-shadow:3px 3px 0 var(--ink); }
+  .side b { font-size:15px; }
+  .sizes { display:flex; gap:8px; margin:10px 0; }
+  .sizes .btn { flex:1; padding:10px 4px; }
+  .sizes .btn.sel { background:var(--ink); color:var(--panel); }
+  .board { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-width:360px; margin:0 auto 12px; }
+  .cell { aspect-ratio:1; background:var(--panel); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; position:relative; font-family:inherit; cursor:default; padding:0; }
+  .cell.ok { cursor:pointer; border-color:var(--jade); }
+  .cell.ok:hover { background:#e4eedf; }
+  .cell.win { background:#f5e2b8; border-color:var(--brass); }
+  .cell .mk { line-height:1; font-weight:700; }
+  .cell .mk.p0 { color:var(--seal); } .cell .mk.p1 { color:#2e5aa8; }
+  .cell .st { position:absolute; right:4px; bottom:2px; font-size:11px; color:var(--ink-soft); }
+  .hint { font-size:13px; color:var(--ink-soft); text-align:center; margin:4px 0 10px; }
+  .log { background:var(--ink); color:var(--panel); padding:8px 12px; font-size:13px; max-height:160px; overflow:auto; }
+  .log div { padding:1px 0; }
+  .banner { font-family:var(--font-display); font-size:22px; font-weight:700; text-align:center; margin:10px 0; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:var(--panel); padding:8px 16px; font-size:14px; z-index:20; max-width:90vw; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎲 多人遊戲房間</h1>
+    <p>開房、邀朋友加入、即時對戰</p>
+  </div>
+  <div class="container">
+    <a class="back-link" href="./">← 回首頁</a>
+    <div id="conn" class="conn" style="display:none">連線中斷，重新連線中…</div>
+    <div id="app"><div class="notice">載入中…</div></div>
+  </div>
+  <div id="toast" class="toast" style="display:none"></div>
+<script>
+const API_BASE = 'https://site--wuxia--99glkqm9n4bx.code.run';
+const PAGE = '/game-guide-party.html';
+
+// 登入後 Discord 會帶 ?token=... 回到這頁：存起來並清掉網址上的 token
+try {
+  const u = new URL(location.href), tk = u.searchParams.get('token');
+  if (tk) { localStorage.setItem('wwm_token', tk); u.searchParams.delete('token'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+} catch {}
+const getToken = () => { try { return localStorage.getItem('wwm_token'); } catch { return null; } };
+
+async function api(path, opts = {}) {
+  try {
+    const headers = {}; const token = getToken();
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const res = await fetch(API_BASE + '/api/party' + path, { credentials: 'include', headers, method: opts.method || 'GET', body: opts.body ? JSON.stringify(opts.body) : undefined });
+    let data = {}; try { data = await res.json(); } catch {}
+    return { ok: res.ok, status: res.status, data };
+  } catch { return { ok: false, status: 0, data: { error: 'NETWORK_ERROR' } }; }
+}
+const ERR = {
+  ALREADY_IN_ROOM: '你已經在一個房間裡了（一個人同時只能在一個房間）', ROOM_NOT_FOUND: '找不到這個房間', ROOM_FULL: '房間已滿',
+  NOT_WAITING: '遊戲已經開始，不能加入', NEED_PLAYERS: '人數還不夠', NOT_HOST: '只有房主可以這樣做', NOT_MEMBER: '你不在這個房間裡',
+  NOT_YOUR_TURN: '還沒輪到你', BAD_MOVE: '這步不能下', NO_PIECE: '這種大小的棋子用完了', CANT_PLACE: '這格放不下（只能用更大的棋子蓋上去）',
+  NOT_PLAYING: '遊戲不在進行中', NOT_ENDED: '遊戲還沒結束', BAD_GAME: '沒有這個遊戲', NETWORK_ERROR: '連不上伺服器', SERVER_ERROR: '伺服器發生錯誤', SERVER_BUSY: '伺服器忙碌，請再試一次',
+};
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const app = document.getElementById('app');
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (el.style.display = 'none'), 2800); }
+const fail = (r) => toast(ERR[r.data.error] || '操作失敗');
+
+let S = { games: [], room: null, sel: 1, busy: false };
+
+// ─── 即時連線：用 fetch 讀串流（可帶 Authorization，不必把 token 放網址）；斷線自動重連 ───
+let stream = { code: null, ac: null, stop: true };
+function setConn(ok) { document.getElementById('conn').style.display = ok ? 'none' : 'block'; }
+function openStream(code) {
+  closeStream(); stream = { code, ac: null, stop: false };
+  const mine = stream;
+  (async () => {
+    let wait = 800;
+    while (!mine.stop) {
+      const ac = new AbortController(); mine.ac = ac;
+      let idle = setTimeout(() => ac.abort(), 70000);              // 伺服器每 25 秒會送心跳；太久沒聲音就重連
+      try {
+        const res = await fetch(API_BASE + '/api/party/rooms/' + code + '/stream', { headers: { Authorization: 'Bearer ' + getToken() }, signal: ac.signal });
+        if (res.status === 401 || res.status === 403 || res.status === 404) { mine.stop = true; setConn(true); onGone(); break; }
+        if (!res.ok || !res.body) throw new Error('bad');
+        setConn(true); wait = 800;
+        const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+        for (;;) {
+          const { value, done } = await rd.read(); if (done) break;
+          clearTimeout(idle); idle = setTimeout(() => ac.abort(), 70000);
+          buf += dec.decode(value, { stream: true }); let i;
+          while ((i = buf.indexOf('\n\n')) >= 0) {
+            const blk = buf.slice(0, i); buf = buf.slice(i + 2);
+            const ev = (/event: (\w+)/.exec(blk) || [])[1], dt = (/data: (.*)/.exec(blk) || [])[1];
+            if (ev === 'room' && dt) onRoom(JSON.parse(dt));
+            else if (ev === 'left' || ev === 'closed') { mine.stop = true; onGone(); }
+          }
+        }
+      } catch {}
+      clearTimeout(idle);
+      if (mine.stop) break;
+      setConn(false); await new Promise((r) => setTimeout(r, wait)); wait = Math.min(wait * 1.6, 5000);
+    }
+  })();
+}
+function closeStream() { stream.stop = true; try { stream.ac && stream.ac.abort(); } catch {} setConn(true); }
+function onGone() { S.room = null; closeStream(); showLobby(); }
+function onRoom(v) { S.room = v; renderRoom(); }
+
+// ─── 畫面 ───
+function renderGate() {
+  try { const c = new URL(location.href).searchParams.get('room'); if (c) localStorage.setItem('party_pending_room', c.toUpperCase()); } catch {}
+  app.innerHTML = '<div class="notice">需要先登入才能玩（用你玩武俠小遊戲的 Discord 帳號）。<br><button class="btn btn-primary" id="login" style="margin-top:10px">用 Discord 登入</button>'
+    + '<div class="meta" style="margin-top:8px">登入後會回到這一頁。登入有效期約 7 天。</div></div>';
+  document.getElementById('login').onclick = () => { location.href = API_BASE + '/api/auth/login?return=' + PAGE; };
+}
+
+function showLobby() {
+  const games = S.games.map((g) => '<div class="gcard"><h3>' + esc(g.name) + '</h3><p>' + esc(g.desc) + '（' + g.minPlayers + (g.maxPlayers !== g.minPlayers ? '～' + g.maxPlayers : '') + ' 人）</p>'
+    + '<button class="btn btn-primary" data-g="' + esc(g.id) + '">開房</button></div>').join('');
+  app.innerHTML = '<div class="section-title">開一個房間</div><div class="gcards">' + games + '</div>'
+    + '<div class="section-title" style="margin-top:24px">加入朋友的房間</div>'
+    + '<div class="row"><input class="txt" id="code" maxlength="5" placeholder="輸入 5 碼房號" style="width:170px;text-transform:uppercase"><button class="btn" id="join">加入</button></div>'
+    + '<div class="meta" style="margin-top:14px">一個人同時只能在一個房間。房間存在遊戲後端，重新整理或關掉網頁再回來，會自動回到你的房間。</div>';
+  app.querySelectorAll('[data-g]').forEach((b) => (b.onclick = async () => {
+    const r = await api('/rooms', { method: 'POST', body: { game: b.dataset.g } });
+    if (!r.ok) { fail(r); if (r.data.error === 'ALREADY_IN_ROOM') await boot(); return; }
+    enter(r.data.room);
+  }));
+  const join = async () => {
+    const code = document.getElementById('code').value.trim().toUpperCase(); if (!code) return;
+    const r = await api('/rooms/' + code + '/join', { method: 'POST', body: {} });
+    if (!r.ok) { fail(r); if (r.data.error === 'ALREADY_IN_ROOM') await boot(); return; }
+    enter(r.data.room);
+  };
+  document.getElementById('join').onclick = join;
+  document.getElementById('code').onkeydown = (e) => { if (e.key === 'Enter') join(); };
+}
+
+function enter(view) {
+  S.room = view; renderRoom(); openStream(view.code);
+  try { const u = new URL(location.href); if (u.searchParams.has('room')) { u.searchParams.delete('room'); history.replaceState(null, '', u.pathname + u.search); } } catch {}
+}
+
+const GAMES = {};   // 每款遊戲的畫面：GAMES[id] = { render(room, el) }
+
+function renderRoom() {
+  const r = S.room; if (!r) return;
+  const isHost = r.hostId === r.me;
+  const plist = '<ul class="plist">' + r.players.map((p) => '<li><span><span class="dot' + (p.online ? ' on' : '') + '"></span>' + esc(p.name) + (p.isHost ? ' 👑' : '') + (p.id === r.me ? '（你）' : '') + '</span><span class="meta">' + (p.online ? '在線' : '離線') + '</span></li>').join('') + '</ul>';
+  const head = '<div class="section-title">' + esc(r.game.name) + '</div>';
+  if (r.status === 'waiting') {
+    const link = location.origin + location.pathname + '?room=' + r.code;
+    app.innerHTML = head + '<div class="code-box"><span class="code">' + esc(r.code) + '</span><button class="btn" id="copy">複製邀請連結</button></div>'
+      + '<div class="meta">把房號或邀請連結傳給朋友。' + r.game.minPlayers + (r.game.maxPlayers !== r.game.minPlayers ? '～' + r.game.maxPlayers : '') + ' 人即可開始。</div>'
+      + plist + '<div class="row">' + (isHost ? '<button class="btn btn-primary" id="start"' + (r.players.length >= r.game.minPlayers ? '' : ' disabled') + '>▶ 開始遊戲</button>' : '<span class="meta">等房主開始…</span>')
+      + '<button class="btn" id="leave">離開房間</button></div>';
+    document.getElementById('copy').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('已複製邀請連結'); } catch { prompt('複製這個連結：', link); } };
+    const st = document.getElementById('start'); if (st) st.onclick = () => act('start');
+  } else {
+    app.innerHTML = head + '<div class="meta">房號 ' + esc(r.code) + '</div><div id="game"></div>' + plist
+      + '<div class="row">' + (r.status === 'ended' && isHost ? '<button class="btn btn-primary" id="again">🔁 再來一局</button>' : '')
+      + '<button class="btn" id="leave">' + (r.status === 'ended' ? '離開房間' : '🏳️ 離開（算認輸）') + '</button></div>';
+    const ag = document.getElementById('again'); if (ag) ag.onclick = () => act('rematch');
+    const g = GAMES[r.game.id]; if (g) g.render(r, document.getElementById('game'));
+  }
+  document.getElementById('leave').onclick = async () => {
+    if (r.status === 'playing' && !confirm('遊戲進行中離開會算你認輸，確定嗎？')) return;
+    const x = await api('/rooms/' + r.code + '/leave', { method: 'POST' });
+    if (!x.ok && x.data.error !== 'NOT_MEMBER') return fail(x);
+    onGone();
+  };
+}
+
+async function act(what, body) {
+  const r = S.room; if (!r || S.busy) return; S.busy = true;
+  const x = await api('/rooms/' + r.code + '/' + (what === 'action' ? 'action' : what), { method: 'POST', body: body || {} });
+  S.busy = false; if (!x.ok) fail(x);
+}
+
+// ─── 大吃小圈叉棋 ───
+(function () {
+  const MARK = ['❌', '⭕'], SZ = ['', '小', '中', '大'], FS = { 1: 22, 2: 34, 3: 48 };
+  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const top = (c) => (c.length ? c[c.length - 1] : null);
+  const can = (c, size) => { const t = top(c); return !t || size > t.size; };
+  function winLine(board) { for (const L of LINES) { const t = L.map((i) => top(board[i])); if (t.every(Boolean) && t[0].player === t[1].player && t[1].player === t[2].player) return L; } return null; }
+  GAMES.tictactoe = {
+    render(r, el) {
+      const s = r.state, me = s.myIndex, ended = r.status === 'ended', myTurn = !ended && s.turn === me;
+      const nm = (i) => (r.players.find((p) => p.id === s.order[i]) || {}).name || '（已離開）';
+      const left = (i) => s.pieces[i];
+      if (!left(me) || left(me)[S.sel] <= 0) S.sel = [1, 2, 3].find((z) => left(me) && left(me)[z] > 0) || 1;
+      const wl = ended && r.result && r.result.reason === 'line' ? winLine(s.board) : null;
+      const sides = [0, 1].map((i) => '<div class="side' + (!ended && s.turn === i ? ' turn' : '') + '"><b>' + MARK[i] + ' ' + esc(nm(i)) + (i === me ? '（你）' : '') + '</b><br>小×' + left(i)[1] + '　中×' + left(i)[2] + '　大×' + left(i)[3] + '</div>').join('');
+      let banner = '';
+      if (ended) {
+        const res = r.result || {};
+        banner = '<div class="banner">' + (res.winner ? (res.winner === r.me ? '🏆 你贏了！' : '💀 ' + esc(res.winnerName || '對手') + ' 獲勝') : '⚖️ 平手') + '</div>'
+          + (res.reason === 'left' ? '<div class="hint">' + esc(res.leftName || '對手') + ' 離開了房間</div>' : '');
+      }
+      const sizes = myTurn ? '<div class="sizes">' + [1, 2, 3].map((z) => '<button class="btn' + (S.sel === z ? ' sel' : '') + '" data-z="' + z + '"' + (left(me)[z] <= 0 ? ' disabled' : '') + '>' + SZ[z] + '（剩 ' + left(me)[z] + '）</button>').join('') + '</div>' : '';
+      const cells = s.board.map((c, i) => {
+        const t = top(c), ok = myTurn && left(me)[S.sel] > 0 && can(c, S.sel);
+        return '<button class="cell' + (ok ? ' ok' : '') + (wl && wl.includes(i) ? ' win' : '') + '" data-i="' + i + '"' + (ok ? '' : ' disabled') + '>'
+          + (t ? '<span class="mk p' + t.player + '" style="font-size:' + FS[t.size] + 'px">' + MARK[t.player] + '</span>' + (c.length > 1 ? '<span class="st">疊 ' + c.length + '</span>' : '') : '') + '</button>';
+      }).join('');
+      el.innerHTML = '<div class="sides">' + sides + '</div>' + banner
+        + (ended ? '' : '<div class="hint">' + (myTurn ? '輪到你了：先選棋子大小，再點格子（大的可以蓋住小的）' : '輪到 ' + esc(nm(s.turn)) + '…') + '</div>')
+        + sizes + '<div class="board">' + cells + '</div>'
+        + '<div class="log">' + s.log.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
+      el.querySelectorAll('[data-z]').forEach((b) => (b.onclick = () => { S.sel = Number(b.dataset.z); GAMES.tictactoe.render(r, el); }));
+      el.querySelectorAll('.cell.ok').forEach((b) => (b.onclick = () => act('action', { size: S.sel, cell: Number(b.dataset.i) })));
+    },
+  };
+})();
+
+async function boot() {
+  const g = await api('/games');
+  if (g.status === 401) return renderGate();
+  if (!g.ok) { app.innerHTML = '<div class="notice">讀取失敗，請稍後再試。</div>'; return; }
+  S.games = g.data.games;
+  const m = await api('/mine');
+  if (m.ok && m.data.room) return enter(m.data.room);
+  // 邀請連結：?room=ABCDE（或登入前存下的房號）
+  let pending = null;
+  try { pending = new URL(location.href).searchParams.get('room') || localStorage.getItem('party_pending_room'); localStorage.removeItem('party_pending_room'); } catch {}
+  if (pending) {
+    const r = await api('/rooms/' + pending.toUpperCase() + '/join', { method: 'POST', body: {} });
+    if (r.ok) return enter(r.data.room);
+    fail(r);
+  }
+  showLobby();
+}
+boot();
+</script>
+</body>
+</html>
