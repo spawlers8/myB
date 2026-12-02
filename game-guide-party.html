@@ -188,6 +188,22 @@
   .log { background:var(--ink); color:var(--panel); padding:8px 12px; font-size:13px; max-height:160px; overflow:auto; }
   .log div { padding:1px 0; }
   .banner { font-family:var(--font-display); font-size:22px; font-weight:700; text-align:center; margin:10px 0; }
+  .range { font-family:var(--font-display); font-size:44px; font-weight:700; text-align:center; letter-spacing:2px; margin:6px 0 2px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; justify-content:center; }
+  .chip { border:1px solid var(--border); background:var(--panel); padding:3px 10px; font-size:13px; }
+  .chip.turn { border-color:var(--ink); background:var(--ink); color:var(--panel); }
+  .guess { display:flex; gap:8px; justify-content:center; margin:12px 0; }
+  .guess input { width:130px; font-size:22px; text-align:center; }
+  .bgrid { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; max-width:380px; margin:8px auto 12px; }
+  .bcell { aspect-ratio:1; font-family:inherit; font-size:20px; font-weight:700; background:var(--panel); border:2px solid var(--border); padding:0; cursor:default; color:var(--ink); }
+  .bcell.ok { cursor:pointer; border-color:var(--jade); }
+  .bcell.ok:hover { background:#e4eedf; }
+  .bcell.on { background:var(--ink); color:var(--panel); border-color:var(--ink); }
+  .bcell.last { outline:3px solid var(--seal); }
+  .rk { width:100%; border-collapse:collapse; font-size:14px; }
+  .rk td { padding:6px 4px; border-bottom:1px solid var(--border-soft); }
+  .overlay { position:fixed; inset:0; background:rgba(42,36,32,.72); display:flex; align-items:center; justify-content:center; padding:16px; z-index:10; }
+  .modal { background:var(--paper); border:2px solid var(--ink); max-width:480px; width:100%; max-height:90vh; overflow:auto; padding:18px; }
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:var(--panel); padding:8px 16px; font-size:14px; z-index:20; max-width:90vw; }
 </style>
 </head>
@@ -227,7 +243,7 @@ const ERR = {
   ALREADY_IN_ROOM: '你已經在一個房間裡了（一個人同時只能在一個房間）', ROOM_NOT_FOUND: '找不到這個房間', ROOM_FULL: '房間已滿',
   NOT_WAITING: '遊戲已經開始，不能加入', NEED_PLAYERS: '人數還不夠', NOT_HOST: '只有房主可以這樣做', NOT_MEMBER: '你不在這個房間裡',
   NOT_YOUR_TURN: '還沒輪到你', BAD_MOVE: '這步不能下', NO_PIECE: '這種大小的棋子用完了', CANT_PLACE: '這格放不下（只能用更大的棋子蓋上去）',
-  NOT_PLAYING: '遊戲不在進行中', NOT_ENDED: '遊戲還沒結束', BAD_GAME: '沒有這個遊戲', NETWORK_ERROR: '連不上伺服器', SERVER_ERROR: '伺服器發生錯誤', SERVER_BUSY: '伺服器忙碌，請再試一次',
+  NOT_PLAYING: '遊戲不在進行中', OUT_OF_RANGE: '要猜目前範圍內的整數', BAD_NUMBER: '請輸入 1～25', ALREADY_CALLED: '這個數字已經叫過了', NOT_ENDED: '遊戲還沒結束', BAD_GAME: '沒有這個遊戲', NETWORK_ERROR: '連不上伺服器', SERVER_ERROR: '伺服器發生錯誤', SERVER_BUSY: '伺服器忙碌，請再試一次',
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const app = document.getElementById('app');
@@ -285,7 +301,7 @@ function renderGate() {
 
 function showLobby() {
   const games = S.games.map((g) => '<div class="gcard"><h3>' + esc(g.name) + '</h3><p>' + esc(g.desc) + '（' + g.minPlayers + (g.maxPlayers !== g.minPlayers ? '～' + g.maxPlayers : '') + ' 人）</p>'
-    + '<button class="btn btn-primary" data-g="' + esc(g.id) + '">開房</button></div>').join('');
+    + '<div class="row"><button class="btn btn-primary" data-g="' + esc(g.id) + '">開房</button>' + (g.hasRanking ? '<button class="btn" data-r="' + esc(g.id) + '">🏅 排行榜</button>' : '') + '</div></div>').join('');
   app.innerHTML = '<div class="section-title">開一個房間</div><div class="gcards">' + games + '</div>'
     + '<div class="section-title" style="margin-top:24px">加入朋友的房間</div>'
     + '<div class="row"><input class="txt" id="code" maxlength="5" placeholder="輸入 5 碼房號" style="width:170px;text-transform:uppercase"><button class="btn" id="join">加入</button></div>'
@@ -295,6 +311,7 @@ function showLobby() {
     if (!r.ok) { fail(r); if (r.data.error === 'ALREADY_IN_ROOM') await boot(); return; }
     enter(r.data.room);
   }));
+  app.querySelectorAll('[data-r]').forEach((b) => (b.onclick = () => showRanking(b.dataset.r)));
   const join = async () => {
     const code = document.getElementById('code').value.trim().toUpperCase(); if (!code) return;
     const r = await api('/rooms/' + code + '/join', { method: 'POST', body: {} });
@@ -382,6 +399,68 @@ async function act(what, body) {
     },
   };
 })();
+
+async function showRanking(game) {
+  const r = await api('/ranking/' + game); if (!r.ok) return fail(r);
+  const g = S.games.find((x) => x.id === game) || {};
+  const rows = r.data.rows.map((x, i) => '<tr><td>' + (['🥇', '🥈', '🥉'][i] || (i + 1) + '.') + '</td><td>' + esc(x.name) + '</td><td>' + (game === 'bomb'
+    ? '🎮 ' + x.played + ' 場 ｜ 💥 ' + x.bombs + ' 爆 ｜ 💀 ' + x.rate + '%' : '🏆 ' + x.wins + ' 勝 ｜ 🎮 ' + x.played + ' 場') + '</td></tr>').join('');
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  ov.innerHTML = '<div class="modal"><h3 style="margin:0 0 10px;font-family:var(--font-display)">' + esc(g.name || '') + ' 排行榜</h3><div class="meta">' + esc(r.data.title || '') + '</div>'
+    + (rows ? '<table class="rk">' + rows + '</table>' : '<div class="notice" style="margin-top:10px">還沒有人玩過。</div>') + '<div class="row" style="margin-top:12px"><button class="btn" id="rkx">關閉</button></div><div class="meta" style="margin-top:8px">網頁版自己的戰績，跟 Discord 版不互通。</div></div>';
+  document.body.appendChild(ov); ov.onclick = (e) => { if (e.target === ov) ov.remove(); }; ov.querySelector('#rkx').onclick = () => ov.remove();
+}
+
+const pname = (r, id) => (r.players.find((p) => p.id === id) || {}).name || (r.result && r.result.names && r.result.names[id]) || '（已離開）';
+
+// ─── 終極密碼 ───
+GAMES.bomb = {
+  render(r, el) {
+    const s = r.state, ended = r.status === 'ended', myTurn = !ended && s.turn === r.me;
+    const keep = document.getElementById('bnum'); const hadFocus = keep && document.activeElement === keep; const val = keep ? keep.value : '';
+    let banner = '';
+    if (ended) {
+      const res = r.result || {}, who = pname(r, res.exploded);
+      banner = '<div class="banner">💥 ' + (res.exploded === r.me ? '你爆炸了！' : esc(who) + ' 爆炸了！') + '</div><div class="hint">密碼是 <b>' + esc(res.secret != null ? res.secret : s.secret) + '</b>　'
+        + (res.reason === 'hit' ? '（猜中了密碼）' : res.reason === 'forced' ? '（範圍只剩一個數，無路可逃）' : '（中途逃跑，視為爆炸）') + '</div>';
+    }
+    const order = '<div class="chips">' + s.order.map((id, i) => '<span class="chip' + (!ended && id === s.turn ? ' turn' : '') + '">' + (i + 1) + '. ' + esc(pname(r, id)) + (id === r.me ? '（你）' : '') + '</span>').join('') + '</div>';
+    const hist = s.history.slice().reverse().map((h) => '<div>' + esc(pname(r, h.by)) + ' 猜了 ' + h.num + (h.hit ? ' → 💥 猜中！' : ' → 範圍 ' + h.min + ' ～ ' + h.max) + '</div>').join('');
+    el.innerHTML = banner + '<div class="range">' + s.min + ' ～ ' + s.max + '</div><div class="hint">' + (ended ? '' : '密碼就在這個範圍裡，不要踩到它！') + '</div>' + order
+      + (myTurn ? '<div class="guess"><input class="txt" id="bnum" type="number" inputmode="numeric" min="' + s.min + '" max="' + s.max + '" placeholder="' + s.min + '～' + s.max + '"><button class="btn btn-primary" id="bgo">猜！</button></div>'
+        : (ended ? '' : '<div class="hint">輪到 ' + esc(pname(r, s.turn)) + ' 猜…</div>'))
+      + '<div class="log" style="margin-top:8px">' + (hist || '<div>（還沒有人猜）</div>') + '</div>';
+    const inp = document.getElementById('bnum');
+    if (inp) {
+      inp.value = val; if (hadFocus || !keep) inp.focus();
+      const go = () => { const n = Number(inp.value); if (!Number.isInteger(n) || n < s.min || n > s.max) return toast('請猜 ' + s.min + ' ～ ' + s.max + ' 之間的整數'); act('action', { num: n }); };
+      document.getElementById('bgo').onclick = go; inp.onkeydown = (e) => { if (e.key === 'Enter') go(); };
+    }
+  },
+};
+
+// ─── 賓果 ───
+GAMES.bingo = {
+  render(r, el) {
+    const s = r.state, ended = r.status === 'ended', myTurn = !ended && s.turn === r.me;
+    const called = new Set(s.called.map((c) => c.num)), lastNum = s.called.length ? s.called[s.called.length - 1].num : null;
+    let banner = '';
+    if (ended) {
+      const w = (r.result && r.result.winners) || [];
+      banner = '<div class="banner">🎉 BINGO！' + (w.includes(r.me) ? ' 你獲勝了！' : ' ' + esc(w.map((id) => pname(r, id)).join('、')) + ' 獲勝') + '</div>'
+        + (w.length > 1 ? '<div class="hint">同時達成，共同獲勝</div>' : '') + (r.result && r.result.reason === 'last' ? '<div class="hint">其他人都離開了</div>' : '');
+    }
+    const order = '<div class="chips">' + s.order.map((id, i) => '<span class="chip' + (!ended && id === s.turn ? ' turn' : '') + '">' + (i + 1) + '. ' + esc(pname(r, id)) + (id === r.me ? '（你）' : '') + '</span>').join('') + '</div>';
+    const cells = (s.card || []).map((n) => {
+      const on = called.has(n), ok = myTurn && !on;
+      return '<button class="bcell' + (on ? ' on' : '') + (ok ? ' ok' : '') + (n === lastNum ? ' last' : '') + '" data-n="' + n + '"' + (ok ? '' : ' disabled') + '>' + (on ? '✓' : n) + '</button>';
+    }).join('');
+    el.innerHTML = banner + order + '<div class="hint">' + (ended ? '' : myTurn ? '輪到你叫號：點你卡上任一個沒劃掉的數字' : '輪到 ' + esc(pname(r, s.turn)) + ' 叫號…') + '</div>'
+      + (s.card ? '<div class="bgrid">' + cells + '</div><div class="hint">你的連線：<b>' + s.lines + ' / ' + s.need + '</b> 條（先連成 ' + s.need + ' 條獲勝；叫出的數字會劃在所有人的卡上）</div>' : '')
+      + '<div class="log">' + (s.called.length ? '<div>已叫出：' + s.called.map((c) => c.num + '（' + esc(pname(r, c.by)) + '）').join('、') + '</div>' : '<div>（還沒有人叫號）</div>') + '</div>';
+    el.querySelectorAll('.bcell.ok').forEach((b) => (b.onclick = () => act('action', { num: Number(b.dataset.n) })));
+  },
+};
 
 async function boot() {
   const g = await api('/games');
