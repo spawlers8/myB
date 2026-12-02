@@ -252,7 +252,7 @@ async function api(path, opts = {}) {
 }
 
 const ERR = {
-  NOT_REGISTERED: '還沒註冊', ALREADY_REGISTERED: '已經註冊過了', BATTLE_EXISTS: '已有進行中的對戰',
+  NEED_GAME_REGISTER: '需要先到武俠小遊戲註冊（用同一個 Discord 帳號登入一次）', NOT_REGISTERED: '還沒註冊', ALREADY_REGISTERED: '已經註冊過了', BATTLE_EXISTS: '已有進行中的對戰',
   REWARD_PENDING: '還有獎勵沒領', NO_BATTLE: '沒有進行中的對戰', NOT_PLAYING: '對戰已結束',
   NOT_YOUR_TURN: '還沒輪到你', NO_AP: '行動點不足', ONCE_USED: '這張牌每場限用 1 次，已經用過了',
   BAD_CARD: '這張牌不能出', BUSY: '操作太快了，請再試一次', NEED_DISCARD: '牌組已滿，請先選一張要丟棄的牌',
@@ -312,12 +312,14 @@ function renderGate() {
 }
 
 function renderRegister() {
-  app.innerHTML = '<div class="section-title">註冊</div><div class="notice">第一次玩？取個名字，會送你 15 張基礎卡牌。<br>'
-    + '<div class="row" style="margin-top:10px"><input type="text" id="nm" maxlength="20" placeholder="你的名字" style="flex:1;min-width:160px;padding:8px;border:2px solid var(--ink);font-family:inherit">'
-    + '<button class="btn btn-primary" id="reg">註冊</button></div>'
-    + '<div class="meta" style="margin-top:8px">網頁版的戰績和牌組是獨立的一份，跟 Discord 的卡牌遊戲不會互通。</div></div>';
-  document.getElementById('reg').onclick = async () => {
-    const r = await api('/register', { method: 'POST', body: { name: document.getElementById('nm').value.trim() } });
+  const gn = S.me.gameName;
+  app.innerHTML = '<div class="section-title">註冊</div>'
+    + (gn ? '<div class="notice">第一次玩？會送你 15 張基礎卡牌。<br>名稱會沿用武俠小遊戲裡的名稱：<b>' + esc(gn) + '</b><div class="row" style="margin-top:10px"><button class="btn btn-primary" id="reg">開始遊戲</button></div></div>'
+      : '<div class="notice">你還沒有武俠小遊戲的角色。名稱會沿用武俠小遊戲裡的名稱，請先到 <a href="./game.html">武俠小遊戲</a> 註冊（用同一個 Discord 帳號登入一次），再回來這裡。</div>')
+    + '<div class="meta" style="margin-top:8px">卡牌對戰的戰績和牌組是獨立的一份，跟 Discord 的卡牌遊戲不會互通。</div>';
+  const reg = document.getElementById('reg');
+  if (reg) reg.onclick = async () => {
+    const r = await api('/register', { method: 'POST', body: {} });
     if (!r.ok) return fail(r);
     await refresh();
   };

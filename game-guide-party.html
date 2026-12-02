@@ -243,14 +243,14 @@ const ERR = {
   ALREADY_IN_ROOM: '你已經在一個房間裡了（一個人同時只能在一個房間）', ROOM_NOT_FOUND: '找不到這個房間', ROOM_FULL: '房間已滿',
   NOT_WAITING: '遊戲已經開始，不能加入', NEED_PLAYERS: '人數還不夠', NOT_HOST: '只有房主可以這樣做', NOT_MEMBER: '你不在這個房間裡',
   NOT_YOUR_TURN: '還沒輪到你', BAD_MOVE: '這步不能下', NO_PIECE: '這種大小的棋子用完了', CANT_PLACE: '這格放不下（只能用更大的棋子蓋上去）',
-  NOT_PLAYING: '遊戲不在進行中', OUT_OF_RANGE: '要猜目前範圍內的整數', BAD_NUMBER: '請輸入 1～25', ALREADY_CALLED: '這個數字已經叫過了', NOT_ENDED: '遊戲還沒結束', BAD_GAME: '沒有這個遊戲', NETWORK_ERROR: '連不上伺服器', SERVER_ERROR: '伺服器發生錯誤', SERVER_BUSY: '伺服器忙碌，請再試一次',
+  NEED_GAME_REGISTER: '需要先到武俠小遊戲註冊（用同一個 Discord 帳號登入一次），名稱會沿用遊戲裡的名稱', NOT_PLAYING: '遊戲不在進行中', OUT_OF_RANGE: '要猜目前範圍內的整數', BAD_NUMBER: '請輸入 1～25', ALREADY_CALLED: '這個數字已經叫過了', NOT_ENDED: '遊戲還沒結束', BAD_GAME: '沒有這個遊戲', NETWORK_ERROR: '連不上伺服器', SERVER_ERROR: '伺服器發生錯誤', SERVER_BUSY: '伺服器忙碌，請再試一次',
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const app = document.getElementById('app');
 function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (el.style.display = 'none'), 2800); }
 const fail = (r) => toast(ERR[r.data.error] || '操作失敗');
 
-let S = { games: [], room: null, sel: 1, busy: false };
+let S = { games: [], room: null, sel: 1, busy: false, gameName: null };
 
 // ─── 即時連線：用 fetch 讀串流（可帶 Authorization，不必把 token 放網址）；斷線自動重連 ───
 let stream = { code: null, ac: null, stop: true };
@@ -299,13 +299,17 @@ function renderGate() {
   document.getElementById('login').onclick = () => { location.href = API_BASE + '/api/auth/login?return=' + PAGE; };
 }
 
+const regNotice = () => '<div class="notice" style="margin-bottom:14px">你還沒有武俠小遊戲的角色。房間裡的名字會用武俠小遊戲裡的名稱，請先到 <a href="./game.html">武俠小遊戲</a> 註冊，再回來這裡。</div>';
+
 function showLobby() {
   const games = S.games.map((g) => '<div class="gcard"><h3>' + esc(g.name) + '</h3><p>' + esc(g.desc) + '（' + g.minPlayers + (g.maxPlayers !== g.minPlayers ? '～' + g.maxPlayers : '') + ' 人）</p>'
     + '<div class="row"><button class="btn btn-primary" data-g="' + esc(g.id) + '">開房</button>' + (g.hasRanking ? '<button class="btn" data-r="' + esc(g.id) + '">🏅 排行榜</button>' : '') + '</div></div>').join('');
-  app.innerHTML = '<div class="section-title">開一個房間</div><div class="gcards">' + games + '</div>'
+  app.innerHTML = (S.gameName ? '<div class="meta" style="margin-bottom:10px">房間裡的名稱：<b>' + esc(S.gameName) + '</b>（沿用武俠小遊戲裡的名稱）</div>' : regNotice())
+    + '<div class="section-title">開一個房間</div><div class="gcards">' + games + '</div>'
     + '<div class="section-title" style="margin-top:24px">加入朋友的房間</div>'
     + '<div class="row"><input class="txt" id="code" maxlength="5" placeholder="輸入 5 碼房號" style="width:170px;text-transform:uppercase"><button class="btn" id="join">加入</button></div>'
     + '<div class="meta" style="margin-top:14px">一個人同時只能在一個房間。房間存在遊戲後端，重新整理或關掉網頁再回來，會自動回到你的房間。</div>';
+  if (!S.gameName) app.querySelectorAll('[data-g], #join').forEach((b) => (b.disabled = true));
   app.querySelectorAll('[data-g]').forEach((b) => (b.onclick = async () => {
     const r = await api('/rooms', { method: 'POST', body: { game: b.dataset.g } });
     if (!r.ok) { fail(r); if (r.data.error === 'ALREADY_IN_ROOM') await boot(); return; }
@@ -466,7 +470,7 @@ async function boot() {
   const g = await api('/games');
   if (g.status === 401) return renderGate();
   if (!g.ok) { app.innerHTML = '<div class="notice">讀取失敗，請稍後再試。</div>'; return; }
-  S.games = g.data.games;
+  S.games = g.data.games; S.gameName = g.data.gameName || null;
   const m = await api('/mine');
   if (m.ok && m.data.room) return enter(m.data.room);
   // 邀請連結：?room=ABCDE（或登入前存下的房號）
