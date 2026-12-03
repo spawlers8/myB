@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《暗黑破壞神 IV》S16 賽季重點與開荒策略</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--seal);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .notice {
+    background: var(--panel);
+    border-left: 4px solid var(--seal);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--jade);
+    color: var(--panel);
+  }
+  .tag.legend { background: #6b5fa8; }
+  .tag.new { background: var(--seal); }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+  .kv:last-child { border-bottom:none; }
+  .kv .k { color:var(--ink-soft); white-space:nowrap; }
+  .kv .v { text-align:right; }
+  .tag.shop { background: var(--brass); }
+  .event-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-weight: 700; }
+  .event-date { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .timeline-img {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    display: block;
+  }
+  .source-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  .img-slot{margin:10px 0}
+  .img-slot img{width:100%;display:block;border:1px solid var(--border)}
+  .img-slot .ph{display:none;border:1px dashed var(--border);background:var(--paper-deep);color:var(--ink-soft);font-size:12.5px;padding:18px 12px;text-align:center}
+  .img-slot.miss img{display:none}
+  .img-slot.miss .ph{display:block}
+  .step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-soft)}
+  .step:last-child{border-bottom:none}
+  .step b.n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--seal);color:var(--panel);font-size:12px;text-align:center;line-height:22px}
+  a.link{color:var(--seal);word-break:break-all}
+  .note{font-size:12.5px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="header"><h1>《暗黑破壞神 IV》S16 賽季重點與開荒策略</h1><p>S16 於台灣時間 12/2 凌晨 1:30 開始・赫拉迪姆物品（綠裝）、地獄浪潮常駐、爽農賽季</p></div>
+<div class="container">
+<a class="back-link" href="./game-guide-index.html">← 回攻略選單</a>
+<div class="notice">整理自巴哈姆特討論串（內容為板友整理，來源為官網與琉璃的影片），並非官方攻略。數字與強度為作者／PTR 時期說法，正式服可能被調整（例如文中術士配置在正式服被大削）。</div>
+
+<div class="section-title">📌 先看重點</div>
+<div class="panel"><ul>
+<li><strong>開始時間：</strong>台灣時間 12/2 凌晨 1:30。官方圖上的日期應該是寫錯了。</li>
+<li><strong>本季定位：</strong>爽農賽季，buff 很強，撇除惡性 bug，全職業都能大秘 140 起步，選自己喜歡的技能型態就好。</li>
+<li><strong>轉職成本低：</strong>得益於征戰計畫改動，不喜歡再轉成別的就行。</li>
+<li><strong>開荒目標：</strong>弄出鑽石＋咒符就算小畢業；一路跟著賽季旅程上到苦痛 10，開荒就結束。</li>
+</ul>
+<div class="img-slot"><img src="./images/d4s16_00_official.png" alt="官方圖（S16 開始日期）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：官方圖（S16 開始日期）<br>（放到 images/d4s16_00_official.png 即會自動顯示）</div></div>
+<p class="note">資料來源：官網 <a class="link" href="https://diablo4.blizzard.com/zh-tw/upcoming" target="_blank" rel="noopener">https://diablo4.blizzard.com/zh-tw/upcoming</a>、琉璃影片 <a class="link" href="https://www.bilibili.com/video/BV1NPyqz3Ek5" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1NPyqz3Ek5</a></p></div>
+
+<div class="section-title">🔁 一、S15 保留內容</div>
+<div class="panel"><table>
+<tr><th>項目</th><th>S16 狀態</th></tr>
+<tr><td>三大魔王（迪亞布羅、墨菲斯托、巴爾）</td><td>保留，仍掉落尖刺；3 種尖刺可合成幸運幣，去紅門開箱子出火炬（不能交易）</td></tr>
+<tr><td>符紋之語相關內容</td><td>S16 不會出現，未來會回歸，估計是要削弱或重做</td></tr>
+<tr><td>世界首領</td><td>迪亞布羅（滅絕也保留）／哞菲斯托保留</td></tr>
+<tr><td>凱恩的書（紅門）／乳牛關</td><td>保留</td></tr>
+</table></div>
+
+<div class="section-title">✨ 二、S16 重點改動與新增</div>
+
+<div class="panel"><p><strong>1. 赫拉迪姆物品（下稱綠裝）</strong></p>
+<ul>
+<li>裝備有機率被染色（類似染血賽季），綠裝會多一條詞綴（<strong>需裝備對應咒符才生效</strong>）。</li>
+<li>飾品位置會穩定出現「咒符件數 +1」，對能吃到 <strong>2 種 5 件套</strong>的 BD 有很大 buff。</li>
+<li>魔方可以把裝備加工成綠裝（消耗 5 咒符），也有選項可把原本綠裝的詞綴洗滿。</li>
+</ul></div>
+
+<div class="panel"><p><strong>配置範例</strong>（懂了邏輯就能自己配）</p>
+<table>
+<tr><th>配置</th><th>說明</th></tr>
+<tr><td><span class="tag">5＋5＋1</span></td><td>PTR 俠盜第 1 的配置：5 咒符＋5＋1（1 為神符）。3 飾品位＋5 咒符位共 8 格湊 4＋4，再加上鑽石就觸發 5＋5。</td></tr>
+<tr><td><span class="tag new">5＋3＋1＋1＋1</span></td><td>5 件套＋3 咒符＋1 神符＋1 紫戒指＋1 紫項鍊，需要鑽石。以 PTR 術士第 1 為例（正式服已被大削，只作舉例）。有些 BD 做不了 5＋5，就改走這種，好處是能容納更多暗金。</td></tr>
+</table>
+<ul>
+<li>術士範例：赤血石放項鍊、夜之恐懼放神符，自己穿紫色戒指（正式服不能卡雙暗金），剩下 5 咒符位＋1 傳奇戒拿去觸發套裝咒符（4＋2），配鑽石觸發 5＋3。</li>
+<li>正式服配法：5＋3＋1（神符）＋1（紫）＋1（紫）。</li>
+<li class="note">註：赤血石疑似改了算法，放在項鍊位加成非常大，原理作者也不清楚。</li>
+</ul>
+<div class="img-slot"><img src="./images/d4s16_01_build_rogue.png" alt="PTR 俠盜第 1 配置（5＋5＋1）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：PTR 俠盜第 1 配置（5＋5＋1）<br>（放到 images/d4s16_01_build_rogue.png 即會自動顯示）</div></div>
+<div class="img-slot"><img src="./images/d4s16_02_build_warlock_ptr.png" alt="PTR 術士第 1 配置（5＋3＋1＋1＋1）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：PTR 術士第 1 配置（5＋3＋1＋1＋1）<br>（放到 images/d4s16_02_build_warlock_ptr.png 即會自動顯示）</div></div>
+<div class="img-slot"><img src="./images/d4s16_03_build_live.png" alt="正式服 5＋3＋1＋1＋1 配法" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：正式服 5＋3＋1＋1＋1 配法<br>（放到 images/d4s16_03_build_live.png 即會自動顯示）</div></div></div>
+
+<div class="panel"><p><strong>2. 新 Boss：奪魂者 Plus</strong></p>
+<p>上上賽季的奪魂者回歸，一次 2 隻，會掉綠裝。</p>
+<div class="img-slot"><img src="./images/d4s16_04_boss.png" alt="奪魂者 Plus" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：奪魂者 Plus<br>（放到 images/d4s16_04_boss.png 即會自動顯示）</div></div></div>
+
+<div class="panel"><p><strong>3. 征戰計畫</strong>（改動保留到未來賽季）</p>
+<ul>
+<li>可自訂征戰計畫出現的節點種類（提高機率）及獎勵偏好。</li>
+<li><strong>泰瑞爾的恩澤</strong>是自訂賽季加成的天賦樹，例如右下角的傳奇裝備掉落機率、經驗值加成，都適合前期先點。</li>
+</ul>
+<div class="img-slot"><img src="./images/d4s16_05_campaign.png" alt="征戰計畫自訂畫面" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：征戰計畫自訂畫面<br>（放到 images/d4s16_05_campaign.png 即會自動顯示）</div></div>
+<div class="img-slot"><img src="./images/d4s16_06_tyrael.png" alt="泰瑞爾的恩澤天賦樹" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：泰瑞爾的恩澤天賦樹<br>（放到 images/d4s16_06_tyrael.png 即會自動顯示）</div></div></div>
+
+<div class="panel"><p><strong>4. 地獄浪潮</strong></p>
+<ul>
+<li>現在永遠都有，每場持續 1 小時；畸變也永久保留（死亡會掉）。</li>
+<li>一般地圖整點出現，DLC 區域每小時 30 分出現。</li>
+</ul>
+<div class="img-slot"><img src="./images/d4s16_07_helltide.png" alt="地獄浪潮" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：地獄浪潮<br>（放到 images/d4s16_07_helltide.png 即會自動顯示）</div></div></div>
+
+<div class="panel"><p><strong>5～7. 其他數值改動</strong></p>
+<ul>
+<li>紫裝合成將不可移除製作標籤。</li>
+<li>變貌的元素傷從原本約 12%［×］降為 6%［×］。</li>
+<li>部分詞綴從乘法增傷改為加法，例如手套的爆傷；若正式服實裝，就可以換成其他詞綴。</li>
+<li>本賽季贈送造型。</li>
+</ul>
+<div class="img-slot"><img src="./images/d4s16_08_cosmetic.png" alt="本賽季贈送造型" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：本賽季贈送造型<br>（放到 images/d4s16_08_cosmetic.png 即會自動顯示）</div></div></div>
+
+<div class="section-title">⚔️ 三、各職業推薦攻略</div>
+<div class="panel"><table><tr><th>職業</th><th>作者</th><th>連結</th><th>備註</th></tr><tr><td><strong>法師</strong></td><td>Mekuna</td><td>開荒：<a class="link" href="https://infinitybuilds.gg/en/builds/DicOTHrplj" target="_blank" rel="noopener">https://infinitybuilds.gg/en/builds/DicOTHrplj</a><br>終局：<a class="link" href="https://infinitybuilds.gg/en/builds/ball-lightning-mekunas-ballkuna-sorcerer-tqojtUdf0y" target="_blank" rel="noopener">https://infinitybuilds.gg/en/builds/ball-lightning-mekunas-ballkuna-sorcerer-tqojtUdf0y</a></td><td>分開荒／終局兩份</td></tr><tr><td><strong>德魯伊</strong></td><td>藍萌</td><td><a class="link" href="https://www.d2core.com/d4/planner?bd=25xz" target="_blank" rel="noopener">https://www.d2core.com/d4/planner?bd=25xz</a></td><td>合輯（開荒＋終局）；終局高機率會是 NeverMind 的跳跳狼那種玩法</td></tr><tr><td><strong>俠盜</strong></td><td>痞子鍋仔</td><td><a class="link" href="https://www.d2core.com/d4/planner?bd=253n" target="_blank" rel="noopener">https://www.d2core.com/d4/planner?bd=253n</a></td><td>合輯（開荒＋終局）</td></tr><tr><td><strong>魂靈師</strong></td><td>加菲貓</td><td><a class="link" href="https://www.d2core.com/d4/planner?bd=25At" target="_blank" rel="noopener">https://www.d2core.com/d4/planner?bd=25At</a></td><td>合輯（開荒＋終局）</td></tr><tr><td><strong>術士</strong></td><td>藍萌</td><td><a class="link" href="https://www.d2core.com/d4/planner?bd=25xA" target="_blank" rel="noopener">https://www.d2core.com/d4/planner?bd=25xA</a></td><td>合輯（開荒＋終局）</td></tr><tr><td><strong>死靈</strong></td><td>秋葉</td><td><a class="link" href="https://www.d2core.com/d4/planner?bd=252T" target="_blank" rel="noopener">https://www.d2core.com/d4/planner?bd=252T</a></td><td>新增穿牆位移技能，算史詩級加強</td></tr><tr><td><strong>聖騎</strong></td><td>Byz</td><td><a class="link" href="https://www.d2core.com/d4/planner?bd=24YE" target="_blank" rel="noopener">https://www.d2core.com/d4/planner?bd=24YE</a></td><td>合輯（開荒＋終局）</td></tr><tr><td><strong>野蠻人</strong></td><td>透明</td><td><a class="link" href="https://www.d2core.com/d4/planner?bd=25zI" target="_blank" rel="noopener">https://www.d2core.com/d4/planner?bd=25zI</a></td><td>合輯（開荒＋終局）</td></tr></table>
+<div class="img-slot"><img src="./images/d4s16_09_druid_endgame.png" alt="德魯伊終局（NeverMind 的跳跳狼）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：德魯伊終局（NeverMind 的跳跳狼）<br>（放到 images/d4s16_09_druid_endgame.png 即會自動顯示）</div></div></div>
+
+<div class="section-title">🚀 四、開荒通用思路</div>
+<div class="panel"><p>兩種選擇：</p><ul>
+<li><strong>A：</strong>開普通難度先跑完所有賽季主線任務，再跟著賽季旅程慢慢練等。</li>
+<li><strong>B：</strong>先練等、搞好裝備後，再回頭做賽季主線／賽季旅程。（以下詳述）</li></ul>
+<p>全程記得升級泰瑞爾的恩澤右下角「加經驗值」區域。</p></div>
+
+<div class="panel"><p><strong>1～70 等</strong>（Yuni 示範術士單人 1 小時 70 等；蛆蟲刷新提升到 1.5 分鐘一次、開箱不用動畫，所以推薦這樣練，也可選荒城開局）</p>
+<div class="step"><b class="n">a</b><span>普通難度開局，以轉生方式刷出帶 <strong>2 個浪潮</strong>的征戰計畫；沒有就重新轉生角色，直到刷出來。</span></div>
+<div class="step"><b class="n">b</b><span>先去接賽季任務；能直接拿到聲望面板最好，沒有就無視賽季任務。</span></div>
+<div class="step"><b class="n">c</b><span>把左下角 DLC 地圖設為最愛，帶寵物，招募蘇波和任一隨從。</span></div>
+<div class="step"><b class="n">d</b><span>去打浪潮，湊到 <strong>150 畸變</strong>，回城切到<strong>懺悔難度</strong>，騎馬去開箱子；開完馬上找下一個，開完 2 箱後拉出怪堆仇恨區，回城交征戰計畫。</span></div>
+<div class="step"><b class="n">e</b><span>回普通難度接新的征戰計畫（以雙浪潮為主，沒有就接別的）。都在普通難度做，領獎勵到懺悔領。</span></div>
+<p class="note" style="margin-top:8px">重複 c～e，直到湊滿 2 級浪潮點數（約 35～40 級，要解 8 次左右），點出正中間 2 點，就能去懺悔難度純抓蛆蟲升級（打不過就降難度抓蛆，反正只要經驗球）。</p></div>
+
+<div class="panel"><p><strong>抓蛆重點</strong></p><ul>
+<li>威脅值一定要升到一半以上，盡量不打怪（只殺蛆），只找蛆蟲拿經驗球。</li>
+<li>蛆的刷新位置可看 <a class="link" href="https://helltides.com/" target="_blank" rel="noopener">https://helltides.com/</a>（紅色區域中的綠點）。可以找 2～3 個生蛆點來回跑。</li>
+<li>抓蛆到 70 級的過程中若戰力不夠，回城找 NPC 弄高攻武器（金幣買或古幣賭）。</li></ul></div>
+
+<div class="panel"><p><strong>70 等之後</strong></p><ul>
+<li>建議在懺悔難度繼續抓蛆搞裝備，一身裝備都弄到 <strong>850 以上</strong>，甚至把關鍵精華和暗金湊得差不多，再去更高難度。</li>
+<li>強烈建議練到<strong>巔峰 60 以上</strong>：純靠巔峰盤的傳奇節點拿巨大增傷，無暗金裝備也能輾壓苦痛。</li>
+<li>上苦痛後，用拿到的鑰匙打 Boss 拿關鍵裝備，或用古幣賭。</li>
+<li>一路跟著賽季旅程要求上到<strong>苦痛 10</strong>，開荒結束。過程中優先點出巔峰盤所有傳奇節點，並湊出完整 BD。</li>
+<li>前期目標：弄出<strong>鑽石＋咒符</strong>，就小畢業。</li></ul></div>
+
+<div class="source-footer">內容整理改寫自巴哈姆特板友的 S16 開荒整理文，並引用官網與琉璃影片；詳細圖文請見原文。</div>
+</div></body></html>
