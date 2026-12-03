@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《暗黑破壞神 IV》術士魔爪 前期無暗金階段</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--seal);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .notice {
+    background: var(--panel);
+    border-left: 4px solid var(--seal);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--jade);
+    color: var(--panel);
+  }
+  .tag.legend { background: #6b5fa8; }
+  .tag.new { background: var(--seal); }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+  .kv:last-child { border-bottom:none; }
+  .kv .k { color:var(--ink-soft); white-space:nowrap; }
+  .kv .v { text-align:right; }
+  .tag.shop { background: var(--brass); }
+  .event-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-weight: 700; }
+  .event-date { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .timeline-img {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    display: block;
+  }
+  .source-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  .img-slot{margin:10px 0}
+  .img-slot img{width:100%;display:block;border:1px solid var(--border)}
+  .img-slot .ph{display:none;border:1px dashed var(--border);background:var(--paper-deep);color:var(--ink-soft);font-size:12.5px;padding:18px 12px;text-align:center}
+  .img-slot.miss img{display:none}
+  .img-slot.miss .ph{display:block}
+  .step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-soft)}
+  .step:last-child{border-bottom:none}
+  .step b.n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--seal);color:var(--panel);font-size:12px;text-align:center;line-height:22px}
+  a.link{color:var(--seal);word-break:break-all}
+  .note{font-size:12.5px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="header"><h1>術士・魔爪（魔指利爪）前期無暗金階段</h1><p>《暗黑破壞神 IV》S16・暗影形態＋恐懼環繞・從開荒到湊中期暗金</p></div>
+<div class="container">
+<a class="back-link" href="./game-guide-index.html">← 回攻略選單</a>
+<div class="notice">整理自玩家分享的術士攻略（作者以 PTR 製作，國服術士社群成果），並非官方攻略。原文為簡體中文，名詞已轉成繁體並對應本站用語；<strong>裝備、技能、威能名稱是直接轉換，可能與台服遊戲內名稱略有不同</strong>，請以遊戲內為準。作者說明部分選擇不一定是最終版本（例如攻速是否影響「命令瓦洛克」施放速度仍待嚴謹測試）。</div>
+
+<div class="section-title">📌 這個階段的目標</div>
+<div class="panel"><ul><li>以<strong>高效率升級</strong>為主，解鎖 <strong>4 個巔峰盤傳奇節點</strong>。</li><li>同時<strong>湊中期需要的暗金</strong>；這階段不會太久，材料與裝備底材先囤起來，中期才做得出完整 BD。</li><li>進入<strong>苦痛難度</strong>後，把囤積的低語古幣拿去古幣商人賭先祖武器，優先提傷害。</li><li>切到自己刷得最舒服的難度（<strong>精英 3 秒內能收掉</strong>），然後繼續跟著征戰計畫刷。</li><li>非專家模式的玩家：前中期先提升<strong>傷害部位</strong>裝備，再補防禦裝；堅韌只要不被秒就好，<strong>速殺精英與 Boss 是第一優先</strong>。</li></ul></div>
+
+<div class="section-title">🔁 技能與作用</div>
+<div class="panel"><table><tr><th>技能</th><th>作用</th></tr><tr><td>命令拉利什</td><td>① 給技能範圍內的怪上<strong>易傷</strong>（冷卻中拉利什的被動攻擊也能上易傷）。② 使用後，處於恐怖領域中可獲得<strong>豆（暗影形態 buff）</strong>，每 0.25 秒 1 顆。<br><span class='note'>15 級可解鎖靈魂碎片（之前賽季解鎖過的會自動解鎖；第一次玩術士要做職業任務）。點亮戰術大師碎片後提供此技能。</span></td></tr><tr><td>變形</td><td>獲得暗影形態豆子的主要手段。深淵技能不會打破潛行，可讓更多豆供給「恐懼環繞」的魔指利爪使用；變形期間有額外血量加成與 A 傷。<br><span class='note'>40 級解鎖「恐懼惡魔」後才能用。</span></td></tr><tr><td>橫衝直撞</td><td>上群體妖術 debuff；使用後 5 秒內「低階惡魔憤怒」可產生額外回能。</td></tr><tr><td>幽冥行走</td><td>位移；也是獲得暗影形態豆子的來源之一。</td></tr><tr><td>命令沉淪魔</td><td>資源（能量）回復。</td></tr><tr><td>魔指利爪</td><td><strong>主要輸出技能</strong>，以走 A 的方式輸出。</td></tr><tr><td>暗黑監牢</td><td><strong>有「納古」＋「普瑞德」兩個符文才需要點</strong>這個技能；沒有這兩個符文就不用點。</td></tr></table></div>
+
+<div class="section-title">🔄 戰鬥循環</div>
+<div class="panel"><div class="step"><b class="n">1</b><span><strong>召喚拉利什</strong>（技能圖示若是未召喚狀態，進副本後要先按一次）→ 使用「命令拉利什」：上易傷，並在恐怖領域中獲得豆。</span></div><div class="step"><b class="n">2</b><span>使用<strong>變形</strong>（40 級解鎖恐懼惡魔後）：獲得暗影形態豆（技能欄上的豆子）。</span></div><div class="step"><b class="n">3</b><span>使用<strong>橫衝直撞</strong>：丟在怪腳下上妖術 debuff 可有額外傷害加成。打怪時要處於啟動狀態（綠條），讓「恐懼環繞」的傷害打滿妖術 debuff，掛鉤「災禍之威能」提供的 <strong>60% 暴擊率</strong>（項鍊上的該威能是 90%）——<strong>非常重要</strong>。</span></div><div class="step"><b class="n">4</b><span>使用<strong>魔指利爪</strong>輸出。前期沒有「駭怖苦笑」提供「深不可測殘片」，所以要用<strong>走 A</strong> 的方式才能持續維持潛行、最大化「伏擊」傷害。<br>能量不夠就用「命令沉淪魔」／「厄運」。</span></div></div>
+
+<div class="section-title">🧱 裝備詞綴選擇</div>
+<div class="panel"><p>前期不可能詞綴全對，下表是<strong>優先順序</strong>，由左到右。</p>
+<table><tr><th>部位</th><th>優先順序</th></tr><tr><td>武器</td><td>900 物品強度且詞綴匹配 ＞ 850 物品強度且至少對 3 條（意力／武器傷害／全傷害倍增）＞ 900 物品強度（詞綴不對）。<br>武器詞綴少時，一般可固定選：<strong>意力、血量、爆傷、擊回／暗影傷倍增</strong>（沒有回復能力的話確保有一條擊回）。</td></tr><tr><td>頭</td><td>冷卻縮減 ＝ 意力 ＞ 技能 ＞ 堅韌提升（血量 ＞ 護甲 ＝ 全抗）</td></tr><tr><td>衣服</td><td>意力 ＞ 堅韌提升（血量 ＞ 護甲 ＝ 全抗）</td></tr><tr><td>褲子</td><td>意力 ＞ 堅韌提升（血量 ＞ 護甲 ＝ 全抗）</td></tr><tr><td>手套</td><td>冷卻縮減 ＞ 易傷倍增 ＞ 暗影傷害倍增 ＞ 主屬性 ＝ 技能 ＞ 其他</td></tr><tr><td>項鍊</td><td>爆傷倍增 ＞ 易傷倍增 ＞ 暗影傷害倍增 ＞ 主屬性 ＝ 技能</td></tr><tr><td>戒指</td><td>爆傷倍增 ＞ 易傷倍增 ＞ 暗影／全傷害倍增 ＞ 主屬性 ＝ 技能 ＝ 冷卻縮減</td></tr></table>
+</div>
+<div class="panel"><p><strong>詞綴說明</strong></p>
+<ul><li>進入中期後會換掉「命令沉淪魔」，建議備一下帶<strong>憤怒回復</strong>詞綴的衣服與褲子。</li><li>武器傷害詞綴在前期武器裝等較低時收益不錯。</li><li>冷卻縮減是為了<strong>無縫變形</strong>：變形技能等級 ≥ 31 時持續 24 秒、冷卻 36 秒，所以面板冷卻縮減 <strong>≥ 33.4%</strong> 即可。前期裝備沒有冷卻縮減、變形技能等級又不夠時，可考慮把「加速威能」換成「橙紅傳令官之威能」。</li><li>單抗在前期配不均時不如全抗。中期打世界之石要塞拿到「喬丹之石」或「喬丹之石（神符）」後，只需堆暗抗。</li></ul></div>
+
+<div class="section-title">⚠️ 注意事項</div>
+<div class="panel"><ul><li><strong>巔峰盤</strong>優先順序見下一節。</li><li>檢查是否有帶上傭兵，各傭兵用途在傭兵介面有說明。</li><li><strong>護身符</strong>主詞綴：深淵、惡魔學；副詞綴抗性優先電抗、物抗、火抗。預留「深淵／惡魔學＋暗抗」的，等拿到喬丹之石後可用。</li><li>「暗黑監牢」只有在你有「納古」＋「普瑞德」兩個符文時才需要點，沒有就不用點；除了納古，「伊格尼」也可作為觸發符文。</li><li>拿到的<strong>高級巢穴首領鑰匙</strong>，優先拿去刷<strong>督瑞爾</strong>（掉「駭怖苦笑」）、<strong>安達利爾</strong>（掉「暗夜恐魔」）。</li><li>中期核心暗金「<strong>黑岩禱文</strong>」「<strong>衰亡世界的足音</strong>」要打升級夢魘本最後一層的<strong>阿斯塔洛斯</strong>。所以要<strong>盡早</strong>在征戰計畫的夢魘本頁面解鎖「魔怪惡徒」，以及 Boss 的「破冰而出」＋「阿斯塔洛之犬」，這樣夢魘本才有機會刷到<strong>憤怒阿馬甘</strong>（掉落上述兩件暗金）。</li><li>如果戒指出了 2 個<strong>哈拉什套裝計數</strong>，可裝 2 個「無名者之貝魯」神符。回能充足的話，可把「命令沉淪魔」換成「顛覆符印」來觸發無名者的儀祭。</li></ul></div>
+
+<div class="section-title">🏔️ 巔峰盤優先級</div>
+<div class="panel"><p>4 個傳奇節點 ＞ 啟動各盤雕文（例如「尖牙利爪」需要輻射範圍內點出 40 點意力）＞ 血量節點 ＞ 雕文盤內需求的點數（例如「靈力」的爆傷需要輻射範圍內點出敏捷；但「尖牙利爪」啟動後額外的意力沒有收益）＞ 稀有堅韌相關（護甲、全抗）節點 ＞ 剩餘意力節點。</p></div>
+
+<div class="section-title">🛡️ 傭兵與援兵</div>
+<div class="panel"><table><tr><th>類型</th><th>選項</th><th>技能組合／說明</th></tr><tr><td>防禦傭兵</td><td>拉赫爾（抗性＆復活）</td><td>震地猛擊－拉赫爾的庇護－堡壘－靈感</td></tr><tr><td>防禦傭兵</td><td>瓦爾亞納（回血＆攻速）</td><td>剁切－歇斯底里－旋風斬－血肉滋味</td></tr><tr><td>進攻傭兵</td><td>蘇波（看得到怪位置＋移速＋爆傷）</td><td>引線陷阱－隨手可得－火力掩護－火力傾斜</td></tr><tr><td>進攻傭兵</td><td>瓦爾亞納（攻速）</td><td>剁切－歇斯底里－嗜血－嗜血</td></tr><tr><td>援兵</td><td>拉赫爾：壁壘</td><td>命令瓦洛克啟動；站在罩子內有 90% 傷害減免</td></tr><tr><td>援兵</td><td>奧德金：萎靡領域</td><td>命令瓦洛克啟動；冷卻比堡壘短，炸精英時讓精英少 20% 傷害。一般拉赫爾用於傭兵時使用</td></tr><tr><td>援兵</td><td>瓦利亞納：嗜血</td><td>命令瓦洛克啟動；使用後獲得 10% 攻速</td></tr></table>
+<p class="note">原文「拉赫尔-抗性&春哥」的「春哥」是中國玩家對「復活」類技能的俗稱，這裡譯為復活。</p></div>
+
+<div class="section-title">📋 70 級後的前期開荒策略</div>
+<div class="panel"><ul><li>70 級後提升裝備：打<strong>回火、打威能、精造</strong>，解鎖<strong>苦痛難度</strong>。</li><li>繼續刷<strong>浪潮＆征戰計畫</strong>，並針對需要的暗金刷對應的巢穴首領。暗金由哪隻 Boss 掉，可在裝備下方直接查到；組隊能提高掉先祖與神話裝備的機率，但單人也沒問題。</li><li>解鎖第 3、4、5 個頂石地下城，對應難度參考為<strong>大秘 25、50、75 層</strong>。盡量戰力碾壓後再去，硬磕浪費的時間不如多刷。</li><li>具備 50 層大秘戰力時，可去<strong>第 4 個頂石地下城</strong>拿「<strong>喬丹之石</strong>」（第一次沒刷到可再刷一次），前中期能提供大量堅韌提升；也可在魔盒把戒指製成神符。<br>裝備後要把全身裝備的抗性<strong>全換成單抗</strong>，因為它會把其他抗性提高到你最高的那一項。魔爪是暗影傷害，所以全堆<strong>暗影抗性</strong>，才能拿到第二段描述的元素傷害加成。</li><li>套裝這階段可能湊不齊 5 件「哈拉什之影之貝魯」：可去<strong>寶石匠</strong>做首飾，看能否做出帶「哈拉什套裝計數（賽季詞綴）」的首飾（霍拉松的也可以，湊滿 5 件套再用）；也可在征戰計畫賽季頁點出古幣商人「賭護身符」3 點，試著湊齊 5 件套。有不錯的「無名者套裝計數」戒指可以留著，給暗影鎖鏈或魅魔符印 BD 用。</li></ul></div>
+
+<div class="section-title">🗓️ 前期征戰策略與賽季點數</div>
+<div class="panel"><p><strong>征戰策略：</strong>最快解鎖 4 個巔峰盤傳奇節點，升級仍是第一優先 → 優先選<strong>浪潮</strong> → 多的點數可點 3 點「活動鑰匙」拿更多巢穴鑰匙，或選護身符盡早湊齊 5 件套、收集核心暗金。其他活動也優先選經驗向節點。</p>
+<ul><li>巢穴首領先點出「破冰而出」＋「阿斯塔洛斯之犬」，刷夢魘本打 Boss 才可能掉「憤怒阿馬甘」，進而掉黑岩禱文與衰亡世界的足音。</li><li>大秘優先點「岩石之心」，提升刷大秘速度。</li></ul>
+<p><strong>賽季點數優先級：</strong></p>
+<ul><li>① 古幣已經比較多時，可先點<strong>左上部分</strong>，讓古幣商人有額外選項；點出上線路 5 點後，用新選項賭出的裝備更容易出暗金，運氣好能提早拿到中期要用的暗金。</li><li>② （可選）<strong>左下角</strong>會在城鎮新增一個 NPC，提供要花費遺忘之魂購買的寶匣（可當抽獎）。藍帖提到 PTR 基於貨品整體品質提高、遺忘之魂花費調整，獲得赫拉迪姆品質寶石的機率提高，所以可先用下分支湊齊無瑕的赫拉迪姆寶石後，再換回上分支。</li><li>③ <strong>點滿經驗點數</strong>：未解鎖 4 個巔峰盤傳奇節點前，升級優先級仍很高。</li></ul></div>
+
+<div class="section-title">❓ 常見問題與提醒</div>
+<div class="panel"><ul><li>原作者每個變體版本的配裝下方都有說明與問答，各小欄目（技能、巔峰、傭兵、征戰計畫）也有解釋，建議花點時間看。</li><li>構筑會隨理論＋實戰檢驗持續更新，部分詞綴更換是正常的。</li><li>中期或終局若運氣好拿到<strong>衝層用的裝備底材</strong>，建議先看衝層版本的詞綴需求，好底材先留著，不要急著洗詞綴或嬗變：衝層講究極致傷害，終局講究刷得安逸，需求詞綴會有差別。</li><li>物品過濾器原作有 4 個版本（1–70 級、前期、中期、終局），專為此 BD 製作，前中期只替可能需要的物品著色；終局起會篩掉其他 BD 可能需要的詞綴，慎選。<strong>原作者說過濾器有 bug，已刪除字串，之後會補上</strong>，有需求可先找其他來源。</li></ul></div>
+
+<div class="panel"><p><strong>高層精英的詞綴要有心理準備</strong>（S16 加強了高層怪物傷害，極限衝層會盡可能放棄溢出的堅韌來堆傷害）：</p>
+<table><tr><th>類型</th><th>詞綴與辨識／應對</th></tr><tr><td><span class='tag new'>秒殺詞綴</span></td><td><strong>爆裂靈魂</strong>：怪身上有紅色盾，打時地上不斷冒出紅色自爆魔。<br><strong>報復</strong>：精英開出藍色盾後＝反傷怪。<br><strong>爆炸</strong>、<strong>強火</strong>（怪死後的爆炸）。<br><strong>處決者</strong>：帶詞綴精英死後頭上會有把利劍，插下來不躲、堅韌不夠必被秒。<br><strong>電柱</strong>：與精英重合站會吃到 4 根連線的傷害。</td></tr><tr><td><span class='tag legend'>危險詞綴</span></td><td>強電、強毒、電矛</td></tr></table>
+<p class="note">鑲<strong>黃＋紅＋骷髏寶石</strong>（應對高層最好的組合），只能幫你更容易站住強火（十字型地板，非死後爆炸）、強電等危險詞綴；爆裂靈魂、報復、爆炸、強火死後爆炸、處決者這類秒殺詞綴仍然要躲。</p></div>
+
+<div class="source-footer">內容整理改寫自玩家分享的術士魔爪（魔指利爪）攻略，作者感謝國服術士社群及 PTR 測試期間的資訊交流；原文含 QQ 社群資訊，此處略去。簡體→繁體的名詞轉換可能與台服略有差異。</div>
+</div></body></html>
