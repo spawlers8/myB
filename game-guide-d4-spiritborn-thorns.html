@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《暗黑破壞神 IV》魂靈師 1-70 級荊棘開荒</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--seal);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .notice {
+    background: var(--panel);
+    border-left: 4px solid var(--seal);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--jade);
+    color: var(--panel);
+  }
+  .tag.legend { background: #6b5fa8; }
+  .tag.new { background: var(--seal); }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+  .kv:last-child { border-bottom:none; }
+  .kv .k { color:var(--ink-soft); white-space:nowrap; }
+  .kv .v { text-align:right; }
+  .tag.shop { background: var(--brass); }
+  .event-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-weight: 700; }
+  .event-date { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .timeline-img {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    display: block;
+  }
+  .source-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  .img-slot{margin:10px 0}
+  .img-slot img{width:100%;display:block;border:1px solid var(--border)}
+  .img-slot .ph{display:none;border:1px dashed var(--border);background:var(--paper-deep);color:var(--ink-soft);font-size:12.5px;padding:18px 12px;text-align:center}
+  .img-slot.miss img{display:none}
+  .img-slot.miss .ph{display:block}
+  .step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-soft)}
+  .step:last-child{border-bottom:none}
+  .step b.n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--seal);color:var(--panel);font-size:12px;text-align:center;line-height:22px}
+  a.link{color:var(--seal);word-break:break-all}
+  .note{font-size:12.5px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="header"><h1>魂靈師 1～70 級・荊棘開荒</h1><p>《暗黑破壞神 IV》S16・荊棘傷害＋狂猿主靈・從 S14 起穩居開荒 T0</p></div>
+<div class="container">
+<a class="back-link" href="./game-guide-index.html">← 回攻略選單</a>
+<div class="notice">整理自玩家分享的魂靈師開荒攻略（原文為簡體中文，名詞已轉成繁體）。<strong>技能、裝備名稱是直接轉換，可能與台服遊戲內略有不同</strong>。原作者提醒：部分裝備詞綴數據仍是 PTR 版本，正式服數據出來後會持續更新。</div>
+
+<div class="section-title">📌 重點速覽</div>
+<div class="panel"><ul><li>魂靈師從 <strong>S14</strong> 開始，開荒就一直是 T0；1～70 級的世界紀錄目前仍由魂靈師保持。</li><li>傷害主要靠<strong>荊棘</strong>，<strong>不吃武器傷害</strong>，所以前期幾乎不用管武器。</li><li>生存只要一個手段：<strong>擊中回復生命</strong>（首飾、武器都能拿到）。</li><li>核心就是：按住<strong>碎岩重擊</strong>，群怪改按住<strong>強化蜇刺</strong>。</li></ul></div>
+
+<div class="section-title">⚔️ 傷害來源</div>
+<div class="panel"><table><tr><th>來源</th><th>說明</th></tr><tr><td>荊棘傷害</td><td>前期數值可達武器傷害的好幾倍，還有許多技能輔助加成。<strong>碎岩重擊</strong>是荊棘傷害的主要來源。荊棘不依賴武器傷害（需要 14 級）。</td></tr><tr><td>狂猿主靈</td><td>會把所有攻擊附加 <strong>150% 荊棘傷害</strong>；最適合搭配<strong>強化蜇刺</strong>，攻擊範圍極大，清圖效率很高。</td></tr></table></div>
+
+<div class="section-title">🛡️ 生存手段與裝備要求</div>
+<div class="panel"><ul><li>前期最佳生存手段就是<strong>擊中回復生命</strong>，可從首飾、武器取得。</li><li>除此之外<strong>沒有其他要求</strong>：魂靈師靠荊棘打傷害，武器傷害不用管。</li><li>不同於其他職業，就算沒有擊中回復、裝備亂七八糟，也能很輕鬆練到 70 級。</li></ul></div>
+
+<div class="section-title">🔄 技能操作</div>
+<div class="panel"><div class="step"><b class="n">1</b><span><strong>單體／一般</strong>：按住<strong>碎岩重擊</strong>。</span></div><div class="step"><b class="n">2</b><span><strong>群體怪物</strong>：按住<strong>強化蜇刺</strong>。</span></div><div class="step"><b class="n">3</b><span><strong>趕路</strong>：用<strong>急促爪擊</strong>。</span></div><div class="step"><b class="n">4</b><span><strong>精英或 Boss</strong>：開啟<strong>毒素之膚</strong>，同時用<strong>急促爪擊</strong>在目標地點反覆穿越即可。</span></div></div>
+
+<div class="section-title">🗺️ 本階段開荒策略</div>
+<div class="panel"><ul><li>請選擇<strong>困難難度</strong>（暴雪調整了難度與怪物傷害）。</li><li><strong>地獄浪潮</strong>：裝備取得相對較快。「扭動與腐爛」能幫助拿到經驗、裝備，以及 Boss 戰的寶箱鑰匙。</li><li><strong>庫拉斯特幽暗地下城</strong>：經驗取得相對較快，<strong>翡翠啟示</strong>是必選節點。</li><li><strong>（S16）</strong>地獄浪潮中死亡後<strong>不會清掉碎片</strong>，所以可以切到「懺悔」難度開箱子！</li><li>征戰計畫請選讓<strong>地獄浪潮節點出現機率 +200%、+400%</strong> 的選項。</li><li>初始優先順序：<strong>浪潮為主、地下城為輔</strong>。</li></ul></div>
+
+<div class="section-title">🤝 傭兵</div>
+<div class="panel"><table><tr><th>傭兵</th><th>用途</th></tr><tr><td>蘇波</td><td>開荒、速刷</td></tr><tr><td>拉赫爾</td><td>衝層</td></tr></table></div>
+
+<div class="section-title">❓ 常見問題</div>
+<p class="note" style="margin:0 0 10px">以下問答多半針對中期之後的「鳳凰涅槃」等構築，並非 1～70 級必看；原文把它們放在一起，這裡照原意整理。</p>
+<div class="panel"><p><strong>Q：中期過渡：天鷹爪擊刷不過來（冷卻）怎麼辦？</strong></p><p>刷冷卻靠兩個：一是<strong>天鷹 2 件套</strong>，二是更重要的<strong>強能飛羽</strong>，它的強度和銳羽雕文的「風暴羽毛」強度掛鉤。鞋子與項鍊也可選「機動技能冷卻」，有一定冷卻才能保持流暢。就算刷不過來，開荒也不用太擔心，後期就好了。</p></div><div class="panel"><p><strong>Q：魂靈師需要滑鼠巨集嗎？</strong></p><p><strong>不需要</strong>，添加的技能都是輔助性質，屬於自走＋無限傳送的操作手感。如果想用巨集：1、2、3、4 鍵間隔 50ms 設成循環，選一個按鍵開關即可，不會卡手。</p></div><div class="panel"><p><strong>Q：聽說魂靈師閃來閃去會很暈？</strong></p><p>賽季 90% 以上時間是速刷。「鳳凰涅槃」急速流暢版<strong>不需要在怪物之間來回穿梭</strong>，會自動聚怪、自動拾取羽毛（還可帶天鷹系的踐踏自動產生羽毛）。「急促爪擊」選天鷹系主要用來快速位移，是<strong>可選按</strong>的技能；覺得跑太快可自己拿掉幾個移速回火，覺得閃太多可以想什麼時候閃都行（最少 12 秒用一次來產生羽毛）。</p></div><div class="panel"><p><strong>Q：衝層強度如何？能到 150 層嗎？</strong></p><p>PTR 測試期間，「鳳凰涅槃」衝層版可輕鬆到<strong>大秘 145+ 層</strong>，150 應該摸得到。更強的構築如「科佩萊克流派的蟄刺・靈魂風暴」、荊棘 150 天塔都相對輕鬆，但裝備要求較高，不適合開荒。很多強度要等正式服才能確認，但魂靈師很早就能衝高層數。</p></div><div class="panel"><p><strong>Q：為什麼現在不要劫掠者 30 級、不要符印的技能等級？</strong></p><p>因為「芮佐卡」（獵豹套）的增傷依賴當前<strong>殘暴層數</strong>，需用各種手段生成殘暴。衝層階段用「平原力量」會始終讓殘暴處於上限；速刷階段「披甲厚皮」獵豹套也會幫忙維持殘暴上限（勇武＝獵豹套的疊層刷新時會一併刷新殘暴）。所以雙套裝時不需要用劫掠者保證最低層數，但一般仍會拉到 15 級確保冷卻 OK。</p></div><div class="panel"><p><strong>Q：自動拾取羽毛怎麼做到的？</strong></p><p>「翎羽箭幕」的額外羽毛強化分支，在施放時會自動拾取周圍 2 根羽毛並射出；同時「特使之路」會讓角色移動時自動施放主靈對應的核心技能。所以搭配<strong>天鷹主靈</strong>，釋放天鷹系核心技能翎羽箭幕，就會自動拾取並發射羽毛，1 秒出頭可拾取約 10 根，效率很高。</p></div><div class="panel"><p><strong>Q：過濾器用不了？</strong></p><p>這是 bug，推測暴雪正在修復。原作者有貼通用過濾器，但<strong>原文沒附內容</strong>，要的話請去原貼或其他來源找。</p></div>
+
+<div class="source-footer">內容整理改寫自玩家分享的魂靈師開荒攻略；簡體→繁體的名詞轉換可能與台服略有差異。</div>
+</div></body></html>
