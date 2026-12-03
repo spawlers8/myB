@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《暗黑破壞神 IV》術士魔爪 中期暗金階段</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--seal);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .notice {
+    background: var(--panel);
+    border-left: 4px solid var(--seal);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--jade);
+    color: var(--panel);
+  }
+  .tag.legend { background: #6b5fa8; }
+  .tag.new { background: var(--seal); }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+  .kv:last-child { border-bottom:none; }
+  .kv .k { color:var(--ink-soft); white-space:nowrap; }
+  .kv .v { text-align:right; }
+  .tag.shop { background: var(--brass); }
+  .event-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-weight: 700; }
+  .event-date { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .timeline-img {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    display: block;
+  }
+  .source-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  .img-slot{margin:10px 0}
+  .img-slot img{width:100%;display:block;border:1px solid var(--border)}
+  .img-slot .ph{display:none;border:1px dashed var(--border);background:var(--paper-deep);color:var(--ink-soft);font-size:12.5px;padding:18px 12px;text-align:center}
+  .img-slot.miss img{display:none}
+  .img-slot.miss .ph{display:block}
+  .step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-soft)}
+  .step:last-child{border-bottom:none}
+  .step b.n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--seal);color:var(--panel);font-size:12px;text-align:center;line-height:22px}
+  a.link{color:var(--seal);word-break:break-all}
+  .note{font-size:12.5px;color:var(--ink-soft)}
+
+  .img-slot{margin:10px 0}.img-slot img{width:100%;display:block;border:1px solid var(--border)}.img-slot .ph{display:none;border:1px dashed var(--border);background:var(--paper-deep);color:var(--ink-soft);font-size:12.5px;padding:18px 12px;text-align:center}.img-slot.miss img{display:none}.img-slot.miss .ph{display:block}
+</style>
+</head>
+<body>
+<div class="header"><h1>術士・魔爪（魔指利爪）中期暗金階段</h1><p>《暗黑破壞神 IV》S16・與「前期無暗金階段」相同的內容已省略，只列有變動的部分</p></div>
+<div class="container">
+<a class="back-link" href="./game-guide-index.html">← 回攻略選單</a>
+<div class="notice">傭兵／援兵、注意事項、巔峰盤優先級的排序等與<a class="link" href="./game-guide-d4-warlock-claw.html">前期無暗金階段</a>相同的內容，這頁不重複，請對照前一頁。</div>
+
+<div class="section-title">📌 什麼時候換成這套</div>
+<div class="panel"><ul><li>取得「<strong>衰亡世界的足音</strong>」＋「<strong>黑岩禱文</strong>」＋「<strong>駭怖苦笑</strong>」。</li><li>並且<strong>激活 5 件套效果</strong>「哈拉什之影之貝魯」。</li></ul></div>
+
+<div class="section-title">🧱 裝備詞綴選擇（由左到右為優先順序）</div>
+<div class="panel"><p class="note">前期不可能詞綴全對，以優先順序為參考。<strong>新增了「副手」，其他部位順序也與前期不同</strong>，所以整張表重列。</p>
+<table><tr><th>部位</th><th>優先順序</th></tr><tr><td>武器</td><td>意力、血量、暗影／全傷害倍增、技能。（這階段堅韌足夠的話，傭兵瓦利亞納提供的擊回就夠用）</td></tr><tr><td>副手</td><td>暴擊率 ＞ 意力 ＝ 血量 ＞ 冷卻縮減</td></tr><tr><td>頭</td><td>冷卻縮減 ＝ 意力 ＞ 技能 ＞ 堅韌提升（血量 ＞ 護甲 ＝ 有喬丹後的暗抗）</td></tr><tr><td>衣服</td><td>意力 ＝ 憤怒回復 ＞ 堅韌提升（血量 ＞ 護甲 ＝ 有喬丹後的暗抗）</td></tr><tr><td>褲子</td><td>意力 ＝ 憤怒回復 ＞ 堅韌提升（血量 ＞ 護甲 ＝ 有喬丹後的暗抗）</td></tr><tr><td>手套</td><td>易傷倍增 ＞ 暗影傷害倍增 ＞ 暴擊率 ＞ 主屬性 ＝ 技能 ＞ 其他</td></tr><tr><td>項鍊</td><td>爆傷倍增 ＞ 易傷倍增 ＞ 暗影傷害倍增 ＞ 主屬性 ＝ 技能</td></tr><tr><td>戒指</td><td>爆傷倍增 ＞ 易傷倍增 ＞ 暗影／全傷害倍增 ＞ 主屬性 ＝ 技能 ＝ 冷卻縮減</td></tr></table></div>
+
+<div class="panel"><p><strong>詞綴說明</strong></p>
+<ul><li>「憤怒回復」＋「解禁」確保能量不會空；如果 1 條就夠用，可以換成抗性。</li><li>點出「恐懼惡魔」後，檢查<strong>變形的持續時間是否 ≥ 冷卻時間</strong>；若持續時間 &lt; 冷卻時間，就要在<strong>副手</strong>上出冷卻縮減。</li><li>有「<strong>喬丹之石</strong>」或「喬丹之石（神符）」後：把身上所有抗性詞綴換成<strong>暗影抗性</strong>，首飾的寶石換成<strong>紫寶石</strong>。這階段護身符的單抗不強求，有暗抗最好；要確保<strong>暗抗是最高的那一項</strong>，才吃得到喬丹的增傷。</li><li><strong>沒打出喬丹</strong>就要把抗性配勻，否則遇到對應傷害的精英詞綴會暴斃。</li></ul></div>
+
+<div class="panel"><p><strong>詞綴優先級補充說明</strong></p>
+<ul><li><strong>爆傷倍增</strong>的優先級取決於目前的暴擊率。算不來的話，用簡易估算：<strong>其他傷害倍增 ÷ 爆傷倍增</strong>，當暴擊率大於這個值，爆傷倍增 ＞ 易傷倍增 ＞ 全傷害／元素傷害倍增。這只是前期簡易估算，誤差會隨點出的「[x]」類爆傷內容、總 A 傷（inc 傷）、總爆傷倍增增加而變大；精確值要把邊際遞減、暴擊部分與非暴擊部分的收益都算進去。新手在還沒全面理解遊戲前不必深究。<br>暴擊率臨界值會隨「[x]」類爆傷內容（例如怒禽的 1.2）、總 A 傷、總爆傷倍增增加而<strong>降低</strong>。例：點出怒禽、總 A 傷 300%、爆傷倍增 30%、全傷害／元素傷害倍增 0，則暴擊率只要 <strong>&gt; 31.84%</strong>，多一條 20% 爆傷倍增的收益就大於多一條 10% 全傷害／元素傷害倍增（未計邊際遞減）。要精確計算可看加菲貓提供的傷害公式計算影片。</li><li><strong>全傷害倍增與元素傷害倍增（物理、暗影）無法共存</strong>。手套與項鍊的元素傷害倍增數值略高於全傷害倍增；武器、戒指部位兩者數值相同。</li><li><strong>武器傷害</strong>詞綴在前期武器裝等低時收益不錯，到 <strong>900 裝等</strong>後收益不如倍增詞綴。</li></ul></div>
+
+<div class="section-title">🔄 技能作用：有變動或新增的</div>
+<div class="panel"><table><tr><th>技能</th><th>這階段的作用</th></tr><tr><td>變形</td><td>取得暗影形態豆子的主要手段；深淵技能不會打破潛行，讓更多豆供給「恐懼環繞」的魔指利爪使用；變形期間有額外血量加成與 A 傷。技能等級 ≥ 31 時持續 24 秒，<strong>面板冷卻縮減 ≥ 33.4%</strong> 即可無縫變形。</td></tr><tr><td>顛覆符印</td><td>觸發「無名者之貝魯」的增傷。</td></tr><tr><td>瀆神守望</td><td>觸發「統治」的減耗與增傷效果，否則會缺藍；<strong>20 秒內用一次</strong>即可。</td></tr><tr><td>魔指利爪</td><td>主要輸出技能。<strong>有「駭怖苦笑」後</strong>會獲得「深不可測殘片」效果：消耗 1 顆豆＝不會打破潛行＝讓魔指利爪所有爪擊的豆都能享受「伏擊」增傷。所以<strong>拿到駭怖苦笑後不要再走 A 輸出</strong>，改成<strong>站定按住魔指利爪</strong>，跑圖靠閃避。</td></tr><tr><td>幽冥行走</td><td>裝備「衰亡世界的足音」後，<strong>閃避會被替換成這個技能</strong>：① 位移；② 取得暗影形態豆子的來源之一；③ 改成「暗影召回」後可延長橫衝直撞，且每次使用，橫衝直撞的大惡魔會瞬移到你閃現的位置，給周圍怪上妖術 debuff。使用它不會掉「險惡威能」的增傷層數。</td></tr></table>
+<p class="note">命令拉利什、橫衝直撞、命令沉淪魔、暗黑監牢的作用與前期相同，省略。</p></div>
+
+<div class="section-title">🔁 戰鬥循環：有變動的步驟</div>
+<div class="panel"><p class="note">步驟 1（召喚拉利什＋命令拉利什）、步驟 2（變形）與前期相同。</p>
+<div class="step" style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-soft)"><b style="flex:0 0 22px;height:22px;border-radius:50%;background:var(--seal);color:var(--panel);font-size:12px;text-align:center;line-height:22px">3</b><span><strong>橫衝直撞</strong>：丟在怪腳下上妖術 debuff 有額外傷害加成，打怪時要處於啟動狀態（綠條），讓「恐懼環繞」傷害打滿。<strong>幽冥行走改成暗影召回後</strong>，每次按閃避（穿衰亡世界的足音）都能<strong>延長橫衝直撞</strong>，大惡魔會瞬移到你閃現的位置上妖術 debuff。妖術 debuff 掛鉤「災禍之威能」提供的 60% 暴擊率，<strong>非常重要</strong>。</span></div>
+<div class="step" style="display:flex;gap:10px;padding:8px 0"><b style="flex:0 0 22px;height:22px;border-radius:50%;background:var(--seal);color:var(--panel);font-size:12px;text-align:center;line-height:22px">4</b><span><strong>魔指利爪</strong>：有駭怖苦笑後<strong>不用再走 A</strong>，站定按住輸出；跑圖用閃避（會變成幽冥行走）。<br>能量不夠 → 用「命令沉淪魔」／「厄運」。</span></div></div>
+
+<div class="section-title">🏔️ 巔峰盤：面板與雕文</div>
+<div class="panel"><p>優先級與前期相同（4 個傳奇節點 ＞ 啟動各盤雕文 ＞ 血量節點 ＞ …），只是<strong>雕文換成下表</strong>。這個版本的盤<strong>不是最優</strong>，只是方便前期轉中期配置時不用大改，過渡使用。</p>
+<table><tr><th>盤</th><th>雕文</th></tr><tr><td>1 開始</td><td>惡魔學家</td></tr><tr><td>2 統治</td><td>破壞</td></tr><tr><td>3 主腦</td><td>死亡光環</td></tr><tr><td>4 強力妖術</td><td>解禁</td></tr><tr><td>5 惡魔尖刺</td><td>深淵</td></tr></table>
+<p class="note">上表依你給的截圖整理（雕文位於各盤下方），請以你補的圖片為準。例如「惡魔學家」的惡魔學技能傷害需要輻射範圍內點出意力，但「死亡光環」「解禁」啟動後額外的意力、智力沒有收益。</p>
+<div class="img-slot"><img src="./images/d4_warlock_mid_glyphs.png" alt="面板與雕文" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：面板與雕文<br>（放到 images/d4_warlock_mid_glyphs.png 即會自動顯示）</div></div></div>
+
+<div class="section-title">🗓️ 征戰計畫</div>
+<div class="panel"><ul><li>積攢<strong>赫拉迪姆魔盒材料</strong>，確保做 BD 時材料充足。</li><li><strong>3 點活動鑰匙</strong>可取得更多巢穴鑰匙，更早湊齊所有需要的暗金。</li><li>上面部分依你當下想多刷什麼決定：例如要集中刷一波大秘、點雕文，就選大秘 3 點，征戰計畫頁面會盡量多刷大秘，順便拿到頁面獎勵並點好雕文。</li><li><strong>作者的選擇：地獄浪潮</strong>。因為 S16 地獄浪潮會在 2 片區域各自刷新，且<strong>可把所有餘燼（最多 5000 個）留到下一輪用</strong>；再配合上面部分的 3 點浪潮，讓征戰計畫全刷成地獄浪潮，快速完成征戰計畫。</li></ul></div>
+
+<div class="source-footer">與「前期無暗金階段」相同而省略的內容：傭兵與援兵、暗黑監牢說明、巔峰盤優先級排序、命令拉利什／橫衝直撞／命令沉淪魔的技能作用。</div>
+</div></body></html>
