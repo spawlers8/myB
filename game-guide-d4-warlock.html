@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>術士攻略｜暗黑破壞神 IV</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 36px 20px 30px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 8px;
+    font-size: 26px;
+    letter-spacing: 1px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 14px;
+  }
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  .card {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    border-left: 5px solid var(--seal);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-left-color 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(42, 36, 32, 0.12);
+    border-left-color: var(--jade);
+  }
+  .card .icon {
+    font-size: 26px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .card h2 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .card .arrow {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--seal);
+    font-weight: 700;
+  }
+  .footer-note {
+    margin-top: 36px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .footer-note a { color: var(--brass); }
+  .header { position: relative; }
+  .home-link {
+    position: absolute; top: 14px; left: 14px;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px; font-size: 14px; text-decoration: none;
+    color: var(--seal); background: var(--panel);
+    border: 1px solid var(--border); border-radius: 4px;
+  }
+  .home-link:hover { background: var(--paper-deep); color: var(--seal-dark); }
+  @media (max-width: 480px) { .header { padding-top: 56px; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <a class="home-link" href="./game-guide-d4.html">← 暗黑破壞神 IV</a>
+    <h1>術士・魔爪</h1>
+    <p>選擇你目前的階段</p>
+  </div>
+  <div class="container">
+
+    <a class="card" href="./game-guide-d4-warlock-claw.html">
+      <span class="icon">🦇</span>
+      <h2>前期無暗金階段</h2>
+      <p>技能作用與戰鬥循環、各部位詞綴優先順序、巔峰盤與傭兵選擇、70 級後開荒與賽季點數，另附高層精英危險詞綴提醒。</p>
+      <span class="arrow">前往查看 →</span>
+    </a>
+
+    <a class="card" href="./game-guide-d4-warlock-claw-mid.html">
+      <span class="icon">🦇</span>
+      <h2>中期暗金階段</h2>
+      <p>拿到殘破世界的步伐、黑貂絮語、恐懼獰笑、夜之恐懼後的配置：BOSS 對照、詞綴優先順序、新循環、巔峰雕文與征戰計畫。</p>
+      <span class="arrow">前往查看 →</span>
+    </a>
+
+    <a class="card" href="./game-guide-d4-warlock-claw-late.html">
+      <span class="icon">🦇</span>
+      <h2>中後期階段</h2>
+      <p>神話暗金取得與升級順序、終局配置方向、沒有喬丹後的抗性補法、終局過濾器，以及後期征戰計畫與賽季點數。</p>
+      <span class="arrow">前往查看 →</span>
+    </a>
+
+  </div>
+</body>
+</html>

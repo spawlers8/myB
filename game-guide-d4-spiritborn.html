@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>魂靈師攻略｜暗黑破壞神 IV</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 36px 20px 30px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 8px;
+    font-size: 26px;
+    letter-spacing: 1px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 14px;
+  }
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  .card {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    border-left: 5px solid var(--seal);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-left-color 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(42, 36, 32, 0.12);
+    border-left-color: var(--jade);
+  }
+  .card .icon {
+    font-size: 26px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .card h2 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .card .arrow {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--seal);
+    font-weight: 700;
+  }
+  .footer-note {
+    margin-top: 36px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .footer-note a { color: var(--brass); }
+  .header { position: relative; }
+  .home-link {
+    position: absolute; top: 14px; left: 14px;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px; font-size: 14px; text-decoration: none;
+    color: var(--seal); background: var(--panel);
+    border: 1px solid var(--border); border-radius: 4px;
+  }
+  .home-link:hover { background: var(--paper-deep); color: var(--seal-dark); }
+  @media (max-width: 480px) { .header { padding-top: 56px; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <a class="home-link" href="./game-guide-d4.html">← 暗黑破壞神 IV</a>
+    <h1>魂靈師</h1>
+    <p>選擇你目前的階段</p>
+  </div>
+  <div class="container">
+
+    <a class="card" href="./game-guide-d4-spiritborn-thorns.html">
+      <span class="icon">🌵</span>
+      <h2>1～70 級荊棘開荒</h2>
+      <p>荊棘傷害與狂猿主靈、技能操作、浪潮與地下城的開荒順序，另附冷卻、巨集、衝層強度等常見問題。</p>
+      <span class="arrow">前往查看 →</span>
+    </a>
+
+    <a class="card" href="./game-guide-d4-spiritborn-t6.html">
+      <span class="icon">🌵</span>
+      <h2>70 級～T6 開荒第二階段</h2>
+      <p>取得中期過渡裝備：操作、烏瑞瓦與太陽鳥頸飾、回火與抗性、護身符與魔淵雕文，另附神話優先順序等常見問題。</p>
+      <span class="arrow">前往查看 →</span>
+    </a>
+
+    <a class="card" href="./game-guide-d4-spiritborn-phoenix.html">
+      <span class="icon">🌵</span>
+      <h2>鳳凰涅槃 前期（T6～T12）</h2>
+      <p>三件必備裝備、推薦與可選威能、詞綴與抗性門檻、巔峰盤優先順序與雕文。</p>
+      <span class="arrow">前往查看 →</span>
+    </a>
+
+  </div>
+</body>
+</html>
