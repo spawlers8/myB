@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《暗黑破壞神 IV》魂靈師 70 級～T6 開荒第二階段</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--seal);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .notice {
+    background: var(--panel);
+    border-left: 4px solid var(--seal);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--jade);
+    color: var(--panel);
+  }
+  .tag.legend { background: #6b5fa8; }
+  .tag.new { background: var(--seal); }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+  .kv:last-child { border-bottom:none; }
+  .kv .k { color:var(--ink-soft); white-space:nowrap; }
+  .kv .v { text-align:right; }
+  .tag.shop { background: var(--brass); }
+  .event-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-weight: 700; }
+  .event-date { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .timeline-img {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    display: block;
+  }
+  .source-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  .img-slot{margin:10px 0}
+  .img-slot img{width:100%;display:block;border:1px solid var(--border)}
+  .img-slot .ph{display:none;border:1px dashed var(--border);background:var(--paper-deep);color:var(--ink-soft);font-size:12.5px;padding:18px 12px;text-align:center}
+  .img-slot.miss img{display:none}
+  .img-slot.miss .ph{display:block}
+  .step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-soft)}
+  .step:last-child{border-bottom:none}
+  .step b.n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--seal);color:var(--panel);font-size:12px;text-align:center;line-height:22px}
+  a.link{color:var(--seal);word-break:break-all}
+  .note{font-size:12.5px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="header"><h1>魂靈師 70 級～T6・開荒第二階段</h1><p>《暗黑破壞神 IV》S16・累積中期過渡裝備，準備轉型鳳凰涅槃</p></div>
+<div class="container">
+<a class="back-link" href="./game-guide-index.html">← 回攻略選單</a>
+<div class="notice">整理自玩家分享的魂靈師攻略（原文為簡體中文，名詞已轉成繁體）。<strong>技能、裝備、雕文名稱是直接轉換，可能與台服遊戲內略有不同</strong>。原作者提醒：部分裝備詞綴數據仍是 PTR 版本，正式服數據出來後會持續更新。與前面階段相同的內容已省略。</div>
+
+<div class="section-title">📌 這階段的目標</div>
+<div class="panel"><ul><li>取得<strong>中期過渡構築</strong>需要的各種裝備。</li><li>70 級之後荊棘傷害缺少高額增傷手段，這階段主要是<strong>累積裝備</strong>，為接下來的「鳳凰涅槃」構築轉型做準備。</li><li>下面是一套比較順手的流派，兼顧範圍輸出和擊殺 Boss。</li></ul></div>
+
+<div class="section-title">🔄 技能操作</div>
+<div class="panel"><div class="step"><b class="n">1</b><span><strong>劇毒之膚、護甲毛皮、劫掠者</strong>：按住即可。</span></div><div class="step"><b class="n">2</b><span><strong>小怪</strong>：用<strong>強力釘刺</strong>打，<strong>痛擊</strong>用來生成資源。</span></div><div class="step"><b class="n">3</b><span><strong>精英與 Boss</strong>：用<strong>衝刺利爪</strong>打。</span></div><div class="step"><b class="n">4</b><span><strong>Boss</strong>：開打前可先<strong>主動閃避一下</strong>，獲得 60% 的獨立增傷。</span></div></div>
+
+<div class="section-title">⚔️ 基本傷害來源</div>
+<div class="panel"><table><tr><th>技能</th><th>說明</th></tr><tr><td>衝刺利爪</td><td>搭配<strong>劇毒之膚</strong>會有很高的單體輸出，對精英和 Boss 殺傷力很強。但它的 4 層充能要<strong>消耗 4 層殘暴</strong>才能取得，所以要搭配殘暴的生成手段，例如獵豹副靈（消滅敵人獲得殘暴），或更好的 <strong>振奮逆襲之威能</strong>。</td></tr><tr><td>強力釘刺</td><td>攻擊範圍很大，清小怪的能力很強。</td></tr></table></div>
+
+<div class="section-title">🧩 技能額外說明</div>
+<div class="panel"><ul><li><strong>劇毒之膚</strong>還會增加護甲，大幅提升早期生存能力。</li><li><strong>衝刺利爪</strong>除了位移，還能回血，並提供長達 1.5 秒的 100% 閃避。</li><li><strong>護甲毛皮、兇猛餐點</strong>這裡選獵豹系分支，是取得殘暴的有效手段之一：要確保有 4 層以上殘暴，衝刺利爪層數用完後才能消耗 4 層殘暴重新補滿。</li></ul></div>
+
+<div class="section-title">🗺️ 階段策略（T1～T6 難度）</div>
+<div class="panel"><p><strong>Farm 收集</strong></p><ul><li><strong>Boss 寶箱鑰匙</strong>：靠地獄浪潮取得。</li><li>擊殺<strong>烏瑞瓦</strong>取得 <strong>太陽鳥頸飾</strong>（鳳凰涅槃的必要項鍊）。</li><li><strong>赫拉迪姆魔盒材料</strong>：靠夢魘地下城，尤其是帶有「材料儲備」詞綴的<strong>三連地下城</strong>；寶石等其他材料也主要出自夢魘地下城。</li><li><strong>護身符</strong>強烈推薦<strong>天鷹系庫瓦特里套裝 2 件套</strong>，可幫助刷技能冷卻。</li><li><strong>魔淵</strong>（深坑）要盡快取得<strong>鋸齒之羽</strong>雕文，這是轉型階段必須的雕文。</li></ul><p style="margin-top:12px"><strong>裝備製作</strong></p><ul><li>收集<strong>最高等級的回火手冊</strong>：防禦裝備回火<strong>生命上限</strong>，攻擊向裝備回火<strong>爆擊傷害</strong>，靴子和項鍊回火<strong>移動速度</strong>。</li><li>用魔盒材料調整詞綴，讓所有元素抗性都在 <strong>2000 以上</strong>，火焰、閃電、毒素抗性越高越好。</li><li>攻擊詞綴方面，<strong>爆擊傷害增倍</strong>和<strong>易傷傷害增倍</strong>是最關鍵的增傷詞綴。</li><li>就算是 850 等級的非先祖裝備，適度精造也能大幅提升體驗；魂靈師速刷能力很強，材料累積得快，不必省。</li></ul></div>
+
+<div class="section-title">🏔️ 巔峰盤與傭兵</div>
+<div class="panel"><ul><li>巔峰盤：優先點亮<strong>這 3 個傳奇節點</strong>即可。</li><li>傭兵：<strong>蘇波</strong>用於開荒、速刷；<strong>拉赫爾</strong>用於衝層。</li></ul><div class="img-slot"><img src="./images/d4_spiritborn_t6_paragon.png" alt="傳奇節點" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：3 個傳奇節點<br>（放到 images/d4_spiritborn_t6_paragon.png 即會自動顯示）</div></div></div>
+
+<div class="section-title">❓ 這階段新增的常見問題</div>
+<p class="note" style="margin:0 0 10px">冷卻、巨集、暈眩感、衝層強度、劫掠者等級、自動拾取羽毛的問答，在「1～70 級荊棘開荒」頁已列過，這裡不重複。</p><div class="panel"><p><strong>Q：神話裝備的優先順序？</strong></p><p>中期：<strong>太陽鳥 ＞ 忠誠 ＞ 紅鋯石</strong>；大後期：<strong>忠誠 ＞ 紅鋯石</strong>。</p></div><div class="panel"><p><strong>Q：殘暴上限 +6 的武器怎麼出？</strong></p><p>用刷 Boss 攢下來的<strong>精良鑰匙</strong>去刷賽季 Boss（在地圖右側或賽瑞加那邊），收集長柄武器，+6 的出得很快，一般 30 把左右會有一把。</p></div><div class="panel"><p><strong>Q：為什麼後期構築點了決斷？</strong></p><p>給<strong>猛力</strong>雕文增傷。決斷來自<strong>茲克</strong>觸發的震盪重踏，每次 +3 決斷。</p></div><div class="panel"><p><strong>Q：為什麼用了大後期急速刷構築，傷害反而低？</strong></p><p>大後期急速刷是替傷害溢出很多的玩家設計，專門跑圖、清地圖。想要高傷害速刷高層深坑，需要另外配置，參考：<br>變種 1：紅鋯石＋驕狂，更硬、跑圖更快，地圖清理不如變種 2，適合跑圖。<br>變種 2：T12 內容全部速刷，流暢度最高，清地圖、地下城更好，但傷害較低。<br>變種 3：至尊＋天鷹大招＋紅鋯石＋驕狂（或迪勃特），速刷高層 120～135 層深坑，高傷害、高堅韌，但會有點卡卡的（天鷹大招會打斷）。</p></div><div class="panel"><p><strong>Q：為什麼用了中期過渡構築沒有能量？</strong></p><p>能量不影響這套構築的強度。想讓能量保持滿、刷冷卻更快，可以在戒指上加一條<strong>幸運一擊回能量</strong>詞綴，這是暗金衣服紅鋯石的特效。</p></div>
+
+<div class="panel"><p>下一階段：<a class="link" href="./game-guide-d4-spiritborn-phoenix.html">魂靈師・鳳凰涅槃 前期（T6～T12）</a></p></div>
+<div class="source-footer">內容整理改寫自玩家分享的魂靈師攻略；簡體→繁體的名詞轉換可能與台服略有差異。</div>
+</div></body></html>

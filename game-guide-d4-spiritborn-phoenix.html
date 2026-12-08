@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《暗黑破壞神 IV》魂靈師 鳳凰涅槃 前期（T6～T12）</title>
+<style>
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--seal);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .notice {
+    background: var(--panel);
+    border-left: 4px solid var(--seal);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--jade);
+    color: var(--panel);
+  }
+  .tag.legend { background: #6b5fa8; }
+  .tag.new { background: var(--seal); }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+  .kv:last-child { border-bottom:none; }
+  .kv .k { color:var(--ink-soft); white-space:nowrap; }
+  .kv .v { text-align:right; }
+  .tag.shop { background: var(--brass); }
+  .event-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-weight: 700; }
+  .event-date { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .timeline-img {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    display: block;
+  }
+  .source-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  .img-slot{margin:10px 0}
+  .img-slot img{width:100%;display:block;border:1px solid var(--border)}
+  .img-slot .ph{display:none;border:1px dashed var(--border);background:var(--paper-deep);color:var(--ink-soft);font-size:12.5px;padding:18px 12px;text-align:center}
+  .img-slot.miss img{display:none}
+  .img-slot.miss .ph{display:block}
+  .step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-soft)}
+  .step:last-child{border-bottom:none}
+  .step b.n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--seal);color:var(--panel);font-size:12px;text-align:center;line-height:22px}
+  a.link{color:var(--seal);word-break:break-all}
+  .note{font-size:12.5px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="header"><h1>魂靈師・鳳凰涅槃 前期（T6～T12）</h1><p>《暗黑破壞神 IV》S16・早期過渡方案，裝備要求低</p></div>
+<div class="container">
+<a class="back-link" href="./game-guide-index.html">← 回攻略選單</a>
+<div class="notice">整理自玩家分享的魂靈師攻略（原文為簡體中文，名詞已轉成繁體）。<strong>技能、裝備、雕文名稱是直接轉換，可能與台服遊戲內略有不同</strong>。原作者提醒：部分裝備詞綴數據仍是 PTR 版本，正式服數據出來後會持續更新。與前面階段相同的內容已省略。</div>
+
+<div class="section-title">📌 用途與強度</div>
+<div class="panel"><ul><li><strong>早期過渡方案</strong>，裝備要求比中期構築低很多。</li><li><strong>必須裝備只有三件</strong>：<strong>太陽鳥頸飾</strong>（項鍊）、<strong>落羽之威能</strong>、<strong>振奮逆襲之威能</strong>。</li><li>推薦裝備：<strong>忠誠斗篷</strong>（升級暗金頭盔就能快速取得）。</li><li>其他推薦：<strong>喬丹之石</strong>也很推薦，但不必專門刷；帶喬丹就堆<strong>火焰抗性</strong>（要火焰抗性才會增加火焰傷害）。</li></ul></div>
+
+<div class="section-title">🧱 裝備詞綴要求</div>
+<div class="panel"><ul><li><strong>爆擊率</strong>：除了雙手武器回火的 15%，手套或項鍊再取得一條爆擊率詞綴。奪魂者 50%、天鷹副靈 10%，加上巔峰節點和角色屬性，基本可維持接近 100% 爆擊率。</li><li><strong>抗性</strong>：面板所有抗性至少 <strong>3000 以上</strong>；火抗、電抗、毒素抗性建議 <strong>5000 以上</strong>，遊戲體驗更好。</li><li><strong>防禦裝備</strong>（頭盔、胸甲、褲子）盡量是先祖等級，可大幅提升堅韌。</li></ul></div>
+
+<div class="section-title">🔄 技能操作</div>
+<div class="panel"><div class="step"><b class="n">1</b><span><strong>1、2、3、4 鍵一直按住</strong>即可（都是輔助技能，對流暢度影響不大）。</span></div><div class="step"><b class="n">2</b><span><strong>衝刺利爪</strong>隨便衝即可；打 Boss 想按住也行。</span></div></div>
+
+<div class="section-title">✨ 推薦的威能</div>
+<div class="panel"><table><tr><th>威能</th><th>作用</th></tr><tr><td>奪魂者的威能</td><td>早期可讓爆擊率滿；搭配<strong>劇毒之膚</strong>讓怪物維持毒素持續傷害狀態，再配合<strong>天鷹主靈</strong>，所有技能都變成天鷹系技能，達成必定爆擊。</td></tr><tr><td>縛足泥沼之威能</td><td>主要作用是控場，可搭配<strong>揭露</strong>等控場額外增傷的手段，55% 獨立增傷。</td></tr><tr><td>迅風飛翼之威能</td><td>需要高移動速度，可用鞋子和項鍊的移動速度回火拉高，同時提升輸出與機動性，105% 獨立增傷。</td></tr><tr><td>振奮逆襲之威能</td><td>控制敵人或對首領施加踉蹌時獲得一層殘暴，是早期取得殘暴最有效的方式。</td></tr></table></div>
+
+<div class="section-title">🧪 可選的威能</div>
+<div class="panel"><table><tr><th>威能</th><th>說明</th></tr><tr><td>囂狂威能</td><td>60% 獨立增傷；最好搭配護盾生成手段，例如<strong>茲克</strong>的大地踐踏護盾，或<strong>奎</strong>的大地壁壘護盾。（這個符文要求 300→500 貢品）</td></tr><tr><td>神經毒素威能</td><td>搭配<strong>劇毒之膚</strong>讓怪物虛弱而增傷，60% 獨立增傷。</td></tr><tr><td>元素命運之威能</td><td>理論上等效 60% 獨立增傷。</td></tr><tr><td>至尊之威能</td><td>沒有<strong>忠誠斗篷</strong>的話，要搭配<strong>吞噬者</strong>大招（毒液爆破），並至少有<strong>天鷹系護身符 2 件套</strong>刷大招冷卻。前期要求較高，因人而異。新賽季削弱後最高增傷 135%。</td></tr></table></div>
+
+<div class="section-title">🏔️ 巔峰盤優先順序</div>
+<div class="panel"><ul><li><strong>解鎖全部需要的傳奇節點 ＞ 鋸齒之羽雕文拉滿 ＞ 拉高非物理傷害</strong>（機靈雕文和匯聚的效果要拉滿，需要很多非物理傷害）。</li><li>這三項解決後，<strong>雕文都要刷到至少 50 以上</strong>。</li></ul></div>
+
+<div class="section-title">🔷 關鍵與推薦雕文</div>
+<div class="panel"><p><strong>鋸齒之羽（首要升級對象）</strong>：影響風暴羽毛相關的所有加成，傷害加成是獨立增傷，移動速度會大幅提升；<strong>強能飛羽之威能</strong>的機動技能冷卻減免也會被它加強，是機動性提升的關鍵。S16 改版後，<strong>45 級特效可同時作用於風暴羽毛和烈焰風暴</strong>。<strong>風暴蟲群</strong>有高額敏捷，是最佳安放位置。</p><table><tr><th>推薦雕文</th><th>說明</th></tr><tr><td>利爪</td><td>高增傷雕文。S16 改版後 45 級特效可同時作用於風暴羽毛和烈焰風暴。</td></tr><tr><td>機靈</td><td>幫助<strong>匯聚</strong>拉滿傷害。</td></tr><tr><td>魂靈</td><td>高增傷雕文。</td></tr></table><p style="margin-top:12px"><strong>可選雕文</strong></p><ul><li><strong>猛力</strong>：需要裝備詞綴回火決斷上限，人物會變脆不少，還需要<strong>茲克</strong>觸發<strong>震盪重踏</strong>取得決斷，一般在高層才有用。</li><li><strong>獵頭者、野火、砥礪</strong>三選一，安放在<strong>揭露</strong>盤即可。</li></ul></div>
+
+<div class="section-title">📋 面板與雕文（依你給的截圖）</div>
+<div class="panel"><table><tr><th>盤</th><th>雕文</th></tr><tr><td>1 起始</td><td>利爪</td></tr><tr><td>2 風暴蟲群</td><td>鋸齒之羽</td></tr><tr><td>3 揭露</td><td>獵頭者</td></tr><tr><td>4 匯聚</td><td>魂靈</td></tr><tr><td>5 驅動</td><td>機靈</td></tr></table><div class="img-slot"><img src="./images/d4_spiritborn_phoenix_glyphs.png" alt="面板與雕文" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：面板與雕文<br>（放到 images/d4_spiritborn_phoenix_glyphs.png 即會自動顯示）</div></div></div>
+
+<div class="section-title">🤝 傭兵</div>
+<div class="panel"><ul><li><strong>蘇波</strong>：開荒、速刷；<strong>拉赫爾</strong>：衝層。</li></ul></div>
+
+
+<div class="source-footer">內容整理改寫自玩家分享的魂靈師攻略；簡體→繁體的名詞轉換可能與台服略有差異。</div>
+</div></body></html>
