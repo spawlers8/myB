@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《暗黑破壞神 IV》術士暗影鎖鍊 衝層階段</title>
+<style>
+.sub-title{font-family:var(--font-display);font-size:16px;font-weight:700;margin:22px 0 10px;padding-left:10px;border-left:4px solid var(--seal)}
+  :root {
+    --paper: #EDE6D3;
+    --paper-deep: #DED2B0;
+    --panel: #F4EEDD;
+    --ink: #2A2420;
+    --ink-soft: #6B6152;
+    --seal: #A32F26;
+    --seal-dark: #7E231C;
+    --brass: #8C6A2F;
+    --jade: #435F45;
+    --border: #B9A97D;
+    --border-soft: #CBBE95;
+    --font-display: "Noto Serif TC", serif;
+    --font-body: "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+  .header {
+    background: var(--ink);
+    color: var(--panel);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .header p {
+    margin: 0;
+    color: var(--border-soft);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--seal);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .notice {
+    background: var(--panel);
+    border-left: 4px solid var(--seal);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 30px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--jade);
+    color: var(--panel);
+  }
+  .tag.legend { background: #6b5fa8; }
+  .tag.new { background: var(--seal); }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--border-soft); }
+  .kv:last-child { border-bottom:none; }
+  .kv .k { color:var(--ink-soft); white-space:nowrap; }
+  .kv .v { text-align:right; }
+  .tag.shop { background: var(--brass); }
+  .event-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-name { font-weight: 700; }
+  .event-date { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .timeline-img {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+    display: block;
+  }
+  .source-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  .img-slot{margin:10px 0}
+  .img-slot img{width:100%;display:block;border:1px solid var(--border)}
+  .img-slot .ph{display:none;border:1px dashed var(--border);background:var(--paper-deep);color:var(--ink-soft);font-size:12.5px;padding:18px 12px;text-align:center}
+  .img-slot.miss img{display:none}
+  .img-slot.miss .ph{display:block}
+  .step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-soft)}
+  .step:last-child{border-bottom:none}
+  .step b.n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--seal);color:var(--panel);font-size:12px;text-align:center;line-height:22px}
+  a.link{color:var(--seal);word-break:break-all}
+  .note{font-size:12.5px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="header"><h1>術士・暗影鎖鍊・衝層階段</h1><p>《暗黑破壞神 IV》S16・晦影鎖鍊流派：技能作用、戰鬥循環、雕文與各部位裝備</p></div>
+<div class="container">
+<a class="back-link" href="./game-guide-d4-warlock.html">← 回術士攻略</a>
+<div class="notice">整理自玩家分享的術士暗影鎖鍊（晦影鎖鍊）衝層攻略（原文為簡體中文，名詞已轉成繁體）。<strong>技能、套裝名稱是轉換或依截圖，可能與台服略有不同</strong>。傭兵與援兵、征戰計畫與賽季點數與前面階段相同，這頁不重複。</div>
+
+<div class="section-title">🧠 技能作用</div>
+<div class="panel"><table><tr><th>技能</th><th>作用</th></tr><tr><td>惡魔化身</td><td>① 增傷 ② 讓<strong>神化之手</strong>提供額外血量加成。技能等級 ≥ 31 級時持續 <strong>24 秒</strong>；面板<strong>冷卻縮減要 ≥ 33.4%</strong> 才能無縫維持變身。一般「頭盔 14%＋戒指兩條回火各 9%＋惡魔骨針盤的冷卻縮減」就能達標。</td></tr><tr><td>召喚徽記</td><td>觸發<strong>祭儀</strong>，提升<strong>內在力量</strong>增益的覆蓋率。</td></tr><tr><td>命令拉里許</td><td><strong>爆發期要一直按</strong>的技能：利用<strong>無垠碎片</strong>讓<strong>晦影鎖鍊</strong>的傷害立即結算。</td></tr><tr><td>顛覆徽記</td><td>① 範圍內給怪上<strong>易傷</strong> ② 加快<strong>無名者祭儀</strong>的祭儀完成，提升內在力量的覆蓋率。</td></tr><tr><td>晦影鎖鍊</td><td>和魅魔一樣，用來給命令拉里許提供結算；係數比「召喚徽記・召喚魅魔」更高，更有優勢。</td></tr><tr><td>折磨憎靈</td><td>保命技能。</td></tr></table></div>
+
+<div class="section-title">🔄 戰鬥循環</div>
+<div class="panel"><div class="step"><b class="n">1</b><span><strong>維持惡魔化身狀態</strong>。</span></div><div class="step"><b class="n">2</b><span>怪堆丟<strong>折磨憎靈</strong>。</span></div><div class="step"><b class="n">3</b><span>丟<strong>召喚徽記</strong>，觸發無名者的內在力量。</span></div><div class="step"><b class="n">4</b><span>上<strong>晦影鎖鍊</strong>＋<strong>命令拉里許</strong>引爆。</span></div></div>
+
+<div class="section-title">🔷 面板與雕文</div>
+<div class="panel"><table><tr><th>盤</th><th>雕文</th></tr><tr><td>1 起始</td><td>惡魔學家</td></tr><tr><td>2 深不可測</td><td>無縛</td></tr><tr><td>3 惡魔骨針</td><td>深淵</td></tr><tr><td>4 主宰者</td><td>毀滅</td></tr><tr><td>5 祭儀主義</td><td>強化</td></tr></table><div class="img-slot"><img src="./images/d4_wl_chain_glyphs.png" alt="面板與雕文" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：面板與雕文<br>（放到 images/d4_wl_chain_glyphs.png 即會自動顯示）</div></div></div>
+
+<div class="section-title">🧰 各部位裝備範例（太古 900）</div>
+<p class="note">威能名稱是隨機的，<strong>重點是詞綴、回火、寶石，以及下方較長的效果說明</strong>。數值是範例，方括號是範圍。綠字的「赫拉森之錬」是赫拉迪姆詞綴，需要套裝計數達 2 且至少裝備 1 件該套裝神符才會啟用。</p>
+<div class="sub-title">頭盔：恐懼獰笑（秘傳暗金）</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_head.png" alt="頭盔：恐懼獰笑（秘傳暗金）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：頭盔：恐懼獰笑（秘傳暗金）<br>（放到 images/d4_wl_chain_head.png 即會自動顯示）</div></div><p class="note">圖中範例：恐懼獰笑（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）　掉落 Boss：<strong>都瑞爾</strong></p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>護甲值</td><td>1,200</td></tr><tr><td>意志</td><td>+151 [125–151]</td></tr><tr><td>生命值上限</td><td>+2175 [1839–2175]</td></tr><tr><td>冷卻時間縮短</td><td>14.0% [8.8–14.0]%</td></tr><tr><td>深淵技能</td><td>+3 [1–3]</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>生命值上限 +2250 [1500–2250]</p><p style="margin-top:10px"><strong>效果：</strong><strong>命令拉里許</strong>現在屬於<strong>絕招</strong>，造成的傷害提高 286%[x]。你會免費獲得<strong>無垠碎片</strong>的效果，且其效力提高 100%[+]。</p><p style="margin-top:10px"><strong>符文：納古＋歐姆：</strong>保持至少 1 個存活的召喚物持續 5 秒，每個召喚物都能獲得奉獻，擁有 5 個召喚物時可獲得最大效果。（6|4 次）引發野蠻人的<strong>戰吼</strong>技能，使你造成的傷害提高 7.5%，持續 6 秒。（溢能：延長持續時間）</p></div>
+<div class="sub-title">胸甲</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_chest.png" alt="胸甲" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：胸甲<br>（放到 images/d4_wl_chain_chest.png 即會自動顯示）</div></div><p class="note">圖中範例：災厄之鏈威能（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）</p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>意志</td><td>+151 [125–151]</td></tr><tr><td>生命值上限</td><td>+1813 [1533–1813]</td></tr><tr><td>護甲值</td><td>+3125 [2453–3125]</td></tr><tr><td>火焰抗性</td><td>+3500 點 [2843–3500]</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>生命值上限 +3000 [2000–3000]</p><p style="margin-top:10px"><strong>赫拉迪姆詞綴（赫拉森之錬）：</strong>統御力產生 +15%（已啟用）</p><p style="margin-top:10px"><strong>威能效果：</strong>你對被<strong>邪咒</strong>影響的敵人施加<strong>易傷</strong>時，會使其緩速 [50–70]%，持續 3 秒。試圖對該敵人緩速也會使其受到<strong>易傷</strong> 3 秒。你對易傷敵人造成的傷害提高 15%[x]。</p><p style="margin-top:10px"><strong>符文：伊格尼＋庫萊：</strong>每 0.3 秒儲存一個奉獻。施放非<strong>基本</strong>技能以獲得儲存的奉獻（上限 500 奉獻）。（1 2|4 次）引發魂靈師的<strong>旋風</strong>技能，拉近敵人並對其造成傷害。（溢能：最多提高 100% 範圍）</p></div>
+<div class="sub-title">手套：神化之手（秘傳暗金）</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_gloves.png" alt="手套：神化之手（秘傳暗金）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：手套：神化之手（秘傳暗金）<br>（放到 images/d4_wl_chain_gloves.png 即會自動顯示）</div></div><p class="note">圖中範例：神化之手（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）　掉落 Boss：<strong>煉獄大軍</strong></p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>護甲值</td><td>600</td></tr><tr><td>生命值上限</td><td>+2750 [2289–2750]</td></tr><tr><td>易傷傷害加成</td><td>x49% [28–49]%</td></tr><tr><td>爆擊傷害加成</td><td>x63% [33–63]%</td></tr><tr><td>暗影傷害加成</td><td>x30% [18–30]%</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>控場效果持續時間 +22.5% [18.0–22.5]</p><p style="margin-top:10px"><strong>效果：</strong>任何<strong>惡魔形態</strong>會使你免費獲得所有<strong>惡魔化身</strong>升級，且效力提高 130%[+]。</p></div>
+<div class="sub-title">褲子</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_pants.png" alt="褲子" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：褲子<br>（放到 images/d4_wl_chain_pants.png 即會自動顯示）</div></div><p class="note">圖中範例：振奮逆襲之威能（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）</p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>意志</td><td>+151 [125–151]</td></tr><tr><td>生命值上限</td><td>+1813 [1533–1813]</td></tr><tr><td>護甲值</td><td>+3125 [2453–3125]</td></tr><tr><td>電擊抗性</td><td>+3500 點 [2843–3500]</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>生命值上限 +3000 [2000–3000]</p><p style="margin-top:10px"><strong>赫拉迪姆詞綴（赫拉森之錬）：</strong>統御力產生 +15%（已啟用）</p><p style="margin-top:10px"><strong>威能效果：</strong>你對敵人造成控場或對首領施加重挫時，獲得 1 層<strong>凶暴</strong>和 [10.0–15.0]% 傷害減免，持續 4 秒。</p><p style="margin-top:10px"><strong>寶石：無瑕赫拉迪姆藍寶石 ×2：</strong>每顆：意志 +150</p></div>
+<div class="sub-title">靴子：殘破世界的步伐（暗金）</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_boots.png" alt="靴子：殘破世界的步伐（暗金）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：靴子：殘破世界的步伐（暗金）<br>（放到 images/d4_wl_chain_boots.png 即會自動顯示）</div></div><p class="note">圖中範例：殘破世界的步伐（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）　掉落 Boss：<strong>阿斯塔洛</strong></p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>護甲值</td><td>600</td></tr><tr><td>移動速度</td><td>+30.0% [25.0–30.0]%</td></tr><tr><td>意志</td><td>+151 [125–151]</td></tr><tr><td>生命值上限</td><td>+1813 [1533–1813]</td></tr><tr><td>閃避次數上限</td><td>+5 [1–5]</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>控場效果持續時間 +22.5% [18.0–22.5]</p><p style="margin-top:10px"><strong>效果：</strong>你的閃避變為<strong>幽冥步伐</strong>，且你每次失去或消耗<strong>暗影形態</strong>層數時，閃避冷卻時間縮短 [0.60–1.00] 秒。</p></div>
+<div class="sub-title">武器（連枷）：都瑞爾的災禍（秘傳暗金）</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_weapon.png" alt="武器（連枷）：都瑞爾的災禍（秘傳暗金）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：武器（連枷）：都瑞爾的災禍（秘傳暗金）<br>（放到 images/d4_wl_chain_weapon.png 即會自動顯示）</div></div><p class="note">圖中範例：都瑞爾的災禍（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）　掉落 Boss：<strong>都瑞爾</strong></p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>每秒傷害</td><td>1,087（每次擊中 [725–1,087]，每秒攻擊 1.20 次）</td></tr><tr><td>晦影鎖鍊</td><td>+4 [3–4]</td></tr><tr><td>意志</td><td>+225 [188–225]</td></tr><tr><td>生命值上限</td><td>+2750 [2289–2750]</td></tr><tr><td>爆擊傷害加成</td><td>x44% [23–44]%</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>攻擊速度 +12.0% [7.5–12.0]</p><p style="margin-top:10px"><strong>效果：</strong><strong>晦影鎖鍊</strong>同時視為<strong>上級惡魔學識</strong>技能，並免費獲得<strong>震央變化</strong>。晦影鎖鍊造成傷害提高 104%[x]。</p><p style="margin-top:10px"><strong>寶石：無瑕赫拉迪姆紫寶石：</strong>暗影傷害加成 x32%</p></div>
+<div class="sub-title">護身符（項鍊）：赫馬特之石（秘傳暗金）</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_amulet.png" alt="護身符（項鍊）：赫馬特之石（秘傳暗金）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：護身符（項鍊）：赫馬特之石（秘傳暗金）<br>（放到 images/d4_wl_chain_amulet.png 即會自動顯示）</div></div><p class="note">圖中範例：赫馬特之石（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）　掉落 Boss：<strong>煉獄大軍</strong></p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>全抗性</td><td>148</td></tr><tr><td>意志</td><td>+225 [188–225]</td></tr><tr><td>爆擊傷害加成</td><td>x100% [52–100]%</td></tr><tr><td>易傷傷害加成</td><td>x42% [24–42]%</td></tr><tr><td>暗影傷害加成</td><td>x30% [18–30]%</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>生命值上限 +2250 [1500–2250]</p><p style="margin-top:10px"><strong>效果：</strong><strong>命令沃拉奇</strong>和<strong>祭儀裂片</strong>及其碎片的加成效力提高 200.2%[+]。你的<strong>玄奧</strong>技能造成傷害提高 78%[x]。你的<strong>壓制</strong>上限提高 [1–3] 層。</p><p style="margin-top:10px"><strong>寶石：無瑕赫拉迪姆黃寶石：</strong>電擊抗性 +4,375 點</p></div>
+<div class="sub-title">戒指 1：威勢威能</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_ring1.png" alt="戒指 1：威勢威能" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：戒指 1：威勢威能<br>（放到 images/d4_wl_chain_ring1.png 即會自動顯示）</div></div><p class="note">圖中範例：威勢威能（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）</p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>攻擊速度</td><td>+12.5% [10.0–12.5]%</td></tr><tr><td>爆擊傷害加成</td><td>x44% [23–44]%</td></tr><tr><td>易傷傷害加成</td><td>x18% [10–18]%</td></tr><tr><td>暗影傷害加成</td><td>x13% [9–13]%</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>每層壓制傷害 +6.8% [4.5–6.8]</p><p style="margin-top:10px"><strong>赫拉迪姆詞綴：</strong>赫拉森之錬套裝數 +1</p><p style="margin-top:10px"><strong>威能效果：</strong>每層<strong>壓制</strong>使<strong>玄奧</strong>技能對精英敵人造成的傷害提高 [5.00–7.00]%[x]。若該敵人被<strong>邪咒</strong>影響，此加成效果加倍。</p><p style="margin-top:10px"><strong>寶石：無瑕赫拉迪姆紅寶石：</strong>火焰抗性 +4,375 點</p></div>
+<div class="sub-title">戒指 2：無底暗淵之威能</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_ring2.png" alt="戒指 2：無底暗淵之威能" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：戒指 2：無底暗淵之威能<br>（放到 images/d4_wl_chain_ring2.png 即會自動顯示）</div></div><p class="note">圖中範例：無底暗淵之威能（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）</p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>攻擊速度</td><td>+15.0% [12.0–15.0]%</td></tr><tr><td>爆擊傷害加成</td><td>x38% [20–38]%</td></tr><tr><td>易傷傷害加成</td><td>x28% [16–28]%</td></tr><tr><td>冷卻時間縮短</td><td>10.0% [6.3–10.0]%</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>冷卻時間縮短 9.0% [4.5–9.0]</p><p style="margin-top:10px"><strong>赫拉迪姆詞綴：</strong>無名者祭儀套裝數 +1</p><p style="margin-top:10px"><strong>威能效果：</strong>你的<strong>深淵</strong>技能造成的傷害提高，等同於暗影抗性傷害減免的 [65–85]%。</p><p style="margin-top:10px"><strong>寶石：無瑕赫拉迪姆骷髏石：</strong>物理抗性 +4,375 點</p></div>
+<div class="sub-title">法器（副手）</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_focus.png" alt="法器（副手）" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：法器（副手）<br>（放到 images/d4_wl_chain_focus.png 即會自動顯示）</div></div><p class="note">圖中範例：災禍之威能（太古・900 物品強度；名稱是隨機的，重點看下面的詞綴）</p><table><tr><th>詞綴</th><th>示範數值 [範圍]</th></tr><tr><td>意志</td><td>+225 [188–225]</td></tr><tr><td>生命值上限</td><td>+2750 [2289–2750]</td></tr><tr><td>爆擊機率</td><td>+10.6% [8.1–10.6]%</td></tr><tr><td>爆擊傷害加成</td><td>x44% [23–44]%</td></tr></table><p style="margin-top:10px"><strong>回火（鐵匠）：</strong>攻擊速度 +12.0% [7.5–12.0]</p><p style="margin-top:10px"><strong>赫拉迪姆詞綴（赫拉森之錬）：</strong>攻擊速度 +10%（已啟用）</p><p style="margin-top:10px"><strong>威能效果：</strong>每層<strong>邪咒</strong>使你對敵人造成爆擊的機率提高 [10.0–20.0]%[+]。</p><p style="margin-top:10px"><strong>寶石：無瑕赫拉迪姆紫寶石：</strong>暗影傷害加成 x32%</p></div>
+<div class="sub-title">🔮 護身符盤（神符）</div>
+<div class="panel"><div class="img-slot"><img style="max-width:340px" src="./images/d4_wl_chain_charms.png" alt="護身符盤" onerror="this.parentNode.classList.add('miss')"><div class="ph">📷 待補圖片：護身符盤<br>（放到 images/d4_wl_chain_charms.png 即會自動顯示）</div></div><table><tr><th>位置</th><th>神符</th></tr><tr><td>中央</td><td>鑽石心靈徽印</td></tr><tr><td>上</td><td>赫拉森的鑄鍊之心</td></tr><tr><td>左上</td><td>赫拉森的鑄鍊之魂</td></tr><tr><td>右下</td><td>赫拉森的鑄鍊之軀</td></tr><tr><td>右上</td><td>地獄火炬</td></tr><tr><td>左下</td><td>無名者之魂</td></tr><tr><td>下</td><td>無名者之情</td></tr></table><p style="margin-top:10px"><strong>套裝加成：</strong>無名者祭儀（神符 2 件）→ 裝備附加計數 +2；赫拉森之錬（神符 3 件）→ 裝備附加計數 +1。</p></div>
+<div class="panel"><p>與前面階段相同而省略的內容：<a class="link" href="./game-guide-d4-warlock-claw.html">傭兵與援兵（前期頁）</a>、<a class="link" href="./game-guide-d4-warlock-claw-late.html">征戰計畫與賽季點數（中後期頁）</a>。</p></div>
+<div class="source-footer">內容整理改寫自玩家分享的術士攻略；簡體→繁體的名詞轉換可能與台服略有差異。</div>
+</div></body></html>
